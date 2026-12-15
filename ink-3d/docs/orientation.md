@@ -31,8 +31,9 @@ most with the cheap 2D map. No labels, no training, 4x inference.
 | 900,900 | 270 | 0.672 | 0.672 | 0.656 | 0.428 |
 | 1400,1400 | 0 | 0.726 | 0.789 | 0.726 | 0.468 |
 
-Mean 0.647 vs oracle 0.668 (-0.021), +0.032 over fixed 0, +0.203 over the worst
-fixed rotation. The selector closes 97% of the gap to the per-region optimum.
+Three regions: 0.647 vs oracle 0.668 (-0.021), +0.032 over fixed 0. Nine regions:
+0.6456 vs oracle 0.6763 (-0.031), +0.054 over fixed 0, +0.236 over the worst fixed
+rotation. The gain grows with scale.
 
 
 

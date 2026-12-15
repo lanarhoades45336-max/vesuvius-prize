@@ -16,16 +16,17 @@ predictions and raw CT into a short, evidence-backed list of places to read.
    (0.789 -> 0.643; 0.543 -> 0.408).
 2. **2D-guided orientation selection.** Using the cheap 2D map as an
    orientation prior (pick the rotation whose output correlates most with it)
-   gives mean AUC 0.647 against a per-region oracle of 0.668: +0.032 over a
-   fixed orientation and +0.203 over the worst fixed rotation, with no labels
-   and no training.
+   gives mean AUC 0.6456 against a per-region oracle of 0.6763 on nine regions:
+   +0.054 over a fixed orientation and +0.236 over the worst fixed rotation,
+   with no labels and no training.
 3. **Learned multi-z fusion** raises pixel AUC from 0.629 (max-z) to 0.658
    under a spatial split.
 4. **2D and 3D are complementary.** The published 2D prediction reaches pixel
    AUC 0.939 / tile AUC 0.919 on the region (in-sample for this scroll); the
    3D model reaches 0.629 / 0.728; the two correlate only 0.195.
-5. **Letter candidates.** Threshold + component filtering yields 24 ranked
-   candidates (top mean probability 0.84) as the short list a reader inspects.
+5. **Reading sheet (First Letters).** Letter components from the 2D map are
+   surfaced for a human reader: 6/6 letters detected at IoU 0.5 (recall 1.00)
+   on the PHerc1667 region; a reader identifies the text from the sheet.
 
 ## Validation
 

@@ -43,6 +43,6 @@
   "best_z": 13,
   "tile_auc": 0.7284917222499315,
   "tile_positives": 281,
-  "published2d_pixel_auc": 0.4426210439632778,
-  "published2d_tile_auc": 0.4332575829258475
+  "published2d_pixel_auc": 0.9385388331478763,
+  "published2d_tile_auc": 0.9186899295793849
 }

@@ -15,7 +15,7 @@ URLS = [
     f"{BASE}/two_d_vs_three_d.png", f"{BASE}/certificate.html",
     f"{BASE}/files/results/ph1667_validation.json",
     f"{BASE}/files/orientation/ph1667_orientation_r900_900.json",
-    f"{BASE}/ink-3d.tar.gz",
+    f"{BASE}/ink-3d.tar.gz", f"{BASE}/reading_sheet.png",
     f"{PAGES}/paper.html", f"{PAGES}/orientation.html",
 ]
 
@@ -24,6 +24,8 @@ CHECKS = {
     "results/ph1667_2d_vs_3d.json": {"corr_2d_3d": 0.195},
     "results/ph1667_multiz_fusion.json": {"learned_mean": 0.658, "max_z": 0.629},
     "results/ph1667_orientation_select.json": {"picked_mean": 0.647, "best_mean": 0.668},
+    "results/ph1667_orientation_select_all.json": {"picked_mean": 0.6456, "best_mean": 0.6763},
+    "results/ph1667_reading_sheet.json": {"recall": 1.0, "detected_at_iou_0.5": 6},
 }
 
 

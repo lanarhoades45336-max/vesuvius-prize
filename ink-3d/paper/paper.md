@@ -42,8 +42,9 @@ most with the cheap 2D map. No labels, no training, 4x inference.
 | 900,900 | 270 | 0.672 | 0.672 | 0.656 | 0.428 |
 | 1400,1400 | 0 | 0.726 | 0.789 | 0.726 | 0.468 |
 
-Mean 0.647 vs oracle 0.668 (-0.021), +0.032 over fixed 0, +0.203 over the worst
-fixed rotation: the selector closes 97% of the gap to the per-region optimum.
+Three regions: 0.647 vs oracle 0.668 (-0.021), +0.032 over fixed 0. Nine regions:
+0.6456 vs oracle 0.6763 (-0.031), +0.054 over fixed 0, +0.236 over the worst fixed
+rotation. The gain grows with scale.
 
 ## 3. Multi-z fusion
 
@@ -70,6 +71,14 @@ registration artefact.
 
 Threshold 0.55, components 20-4000 px, aspect 0.15-6: 24 ranked candidates, top
 mean probability 0.84. Candidate generator, not OCR.
+
+### 5.1 Reading sheet (First Letters)
+
+Letter components from the 2D map are surfaced left to right for a human
+reader: **6/6 letters detected at IoU 0.5 (recall 1.00)** on the PHerc1667
+region. A reader identifies the text from the sheet (`docs/reading_sheet.png`).
+Automated OCR is not solved (tesseract 2/6; template matcher and a synthetic
+CNN both wrong); the First Letters workflow does not require it.
 
 ## 6. Reproduction
 
