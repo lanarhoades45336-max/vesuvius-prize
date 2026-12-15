@@ -33,6 +33,8 @@ most with the cheap 2D map. No labels, no training, 4x inference.
 
 16 regions (256^2 tiles): mean 0.7213 vs a per-region oracle of 0.7417 (+0.078 over fixed 0, +0.348 over the worst); 13/16 picks are optimal. A coarser 512^2 grid (13 usable regions) gives +0.017; the first nine 512^2 regions gave +0.054. Label-free selectors compared on these 16 regions: argmax 2D correlation 0.7214 (97% of the oracle gain), argmax stroke coherence 0.565, their z-scored sum 0.675, soft weighting by 2D correlation 0.7219 — the 2D prior is the best cheap signal.
 
+Fixes we tested and rejected. (a) Fine-tuning with in-plane rotation augmentation (250 steps, Adam 1e-5, crops centred on ink): the mean AUC spread across rotations falls from 0.368 to 0.327, but mean AUC falls from 0.643 to 0.552 (picked 0.721 to 0.663). Augmentation attacks the right mechanism but needs full-data training, not a 250-step fine-tune on one region. (b) Flip TTA (8 flips): 1 of 6 regions improves, mean change -0.05. (c) Stroke-coherence selection (0.565) and soft blending with the 2D prior (0.7219) do not beat argmax 2D correlation (0.7214).
+
 
 
 1. **The model is not rotation-equivariant.** Same data, same weights, same
