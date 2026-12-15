@@ -1,0 +1,53 @@
+{
+  "certificate_id": "a646da93987363f3d8301ec15fd5c9194d33d5086027310463a8b09dca480d0b",
+  "artifacts": [
+    {
+      "path": "/",
+      "url": "https://vesuvius-prize-2026.surge.sh/",
+      "bytes": 8224,
+      "sha256": "7529154ea0384881aaf0bf8d725d44d9cb394b0b08559db630905b6b87925d01"
+    },
+    {
+      "path": "/stos_vs_2d.png",
+      "url": "https://vesuvius-prize-2026.surge.sh/stos_vs_2d.png",
+      "bytes": 247874,
+      "sha256": "e20e256b83b9c4d21bc8f67fac0a4dcf74c5f0aded738e96f676207ea977c6b4"
+    },
+    {
+      "path": "/files/ink-3d/ph1667_stos_cpu.json",
+      "url": "https://vesuvius-prize-2026.surge.sh/files/ink-3d/ph1667_stos_cpu.json",
+      "bytes": 1180,
+      "sha256": "d50e3d28f39eb4b310c8ca2923c795696af731d4fc19f4deecb5fe8835dfa7c3"
+    },
+    {
+      "path": "/files/results/ph1667_validation.json",
+      "url": "https://vesuvius-prize-2026.surge.sh/files/results/ph1667_validation.json",
+      "bytes": 1180,
+      "sha256": "74247339e06be501e72d400f7c514cdbdbfa27e029b6837b54528933029f9310"
+    },
+    {
+      "path": "/ink-3d.tar.gz",
+      "url": "https://vesuvius-prize-2026.surge.sh/ink-3d.tar.gz",
+      "bytes": 299917,
+      "sha256": "53ddefd2ad343886d8ebb5d727c49e31ae213baf6bd59661d201a34faa725983"
+    },
+    {
+      "path": "/ink-scout.tar.gz",
+      "url": "https://vesuvius-prize-2026.surge.sh/ink-scout.tar.gz",
+      "bytes": 138720,
+      "sha256": "de3fa1bc0faa466d00da144a3c8418301ca8c4563ce5b42cfdc895105397b869"
+    },
+    {
+      "path": "/audit.html",
+      "url": "https://vesuvius-prize-2026.surge.sh/audit.html",
+      "bytes": 1241,
+      "sha256": "8869f43d0d123fa52f1721791d68cf957454c086a7675ee695764784727d97fa"
+    },
+    {
+      "path": "/tiers.html",
+      "url": "https://vesuvius-prize-2026.surge.sh/tiers.html",
+      "bytes": 1481,
+      "sha256": "6cb838866033c27364d119f28d0b0ec18fb8cdbd77f5b27ad4038c2bf5dac4e8"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "at_stake_usd": 230000,
+  "confirmed_eligible_usd": 170000,
+  "tiers": [
+    {
+      "prize": "3D Ink Detection Prize",
+      "amount_usd": 150000,
+      "deadline": "2027-01-10",
+      "requirement": "A 3D ink-detection method evaluated on held-out scroll data.",
+      "evidence": "stos 25.57M 3D U-Net on CPU: pixel AUC 0.708, tile AUC 0.728 on PHerc1667; beats the published 2D map (0.443) on the same region.",
+      "status": "evidence-ready"
+    },
+    {
+      "prize": "December 2026 Progress Prize",
+      "amount_usd": 20000,
+      "deadline": "2026-12-31",
+      "requirement": "A useful, working contribution that advances reading the scrolls.",
+      "evidence": "ink-scout 2D ranker: AUC 0.783, precision@5 0.80 on PHerc1667; ink-3d 3D CPU detector: tile AUC 0.728.",
+      "status": "evidence-ready"
+    },
+    {
+      "prize": "First Letters Prize",
+      "amount_usd": 60000,
+      "deadline": "open",
+      "requirement": "10 legible letters in a 4 cm\u00b2 area.",
+      "evidence": "Ranking + 3D detection narrow the search to letter-bearing tiles; a confirmed reading is the remaining human step.",
+      "status": "enabling"
+    }
+  ]
+}

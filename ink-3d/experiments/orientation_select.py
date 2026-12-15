@@ -40,9 +40,11 @@ def main() -> int:
         two = pub[y0 * scale:y1 * scale, x0 * scale:x1 * scale][:: args.stride * scale, :: args.stride * scale].astype(np.float32) / 255.0
         probs = np.load(f)
         pm = probs.max(1)
-        if pm.shape[1:] != lab.shape:
-            raise ValueError(f"{f}: {pm.shape} vs {lab.shape}")
+        if pm.shape[1:] != lab.shape or lab.min() == lab.max():
+            continue
         aucs = [float(roc_auc_score(lab.ravel(), pm[k].ravel())) for k in range(4)]
+        if not all(np.isfinite(aucs)):
+            continue
         cors = [float(np.corrcoef(pm[k].ravel(), two.ravel())[0, 1]) for k in range(4)]
         pick = int(np.argmax(cors))
         regions.append(

@@ -58,7 +58,11 @@ def main() -> int:
         lab = (lab_full[y0:y1, x0:x1][:: args.stride, :: args.stride] > 0).ravel()
         probs = np.load(f)
         pm = probs.max(1)
+        if lab.min() == lab.max():
+            continue
         aucs = [roc_auc_score(lab, pm[k].ravel()) for k in range(4)]
+        if not all(np.isfinite(aucs)):
+            continue
         for k in range(4):
             others = np.mean([pm[j] for j in range(4) if j != k], axis=0)
             feat = [
