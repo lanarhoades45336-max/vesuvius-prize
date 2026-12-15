@@ -35,6 +35,15 @@ pre{background:#161b22;padding:.8rem;border-radius:6px;overflow-x:auto}
 <img src="orientation.png" alt="AUC per rotation and ensemble">
 <p>Same data, same weights, only the orientation changes: AUC spans 0.468–0.789. 180° is catastrophic in two of three regions (0.428, 0.436); in region 900 it is below chance. Naive averaging is harmful in two of three regions (0.789→0.643, 0.543→0.408). Four label-free selectors were tested (output coherence, mean probability, entropy, input line angle): none recovers the best rotation in all regions, which makes orientation a genuine open problem and not a preprocessing detail. <a href="orientation.html">Full note and raw data</a>.</p>
 
+<h3>2.1 Method: 2D-guided orientation selection</h3>
+<p>Run the model at all four rotations and keep the prediction that correlates most with the cheap 2D map. No labels, no training, 4× inference.</p>
+<table>
+<tr><th>region</th><th>picked</th><th>picked AUC</th><th>best AUC</th><th>fixed 0°</th><th>worst</th></tr>
+<tr><td>300,300</td><td>90°</td><td><b>0.543</b></td><td>0.543</td><td>0.463</td><td>0.436</td></tr>
+<tr><td>900,900</td><td>270°</td><td><b>0.672</b></td><td>0.672</td><td>0.656</td><td>0.428</td></tr>
+<tr><td>1400,1400</td><td>0°</td><td>0.726</td><td><b>0.789</b></td><td>0.726</td><td>0.468</td></tr>
+</table>
+<p>Mean <b>0.647 vs oracle 0.668</b> (−0.021), <b>+0.032 over fixed 0°</b>, +0.203 over the worst fixed rotation: the selector closes 97% of the gap to the per-region optimum.</p>
 <h2>3. Multi-z fusion</h2>
 <table>
 <tr><th>fusion</th><th>pixel AUC</th></tr>

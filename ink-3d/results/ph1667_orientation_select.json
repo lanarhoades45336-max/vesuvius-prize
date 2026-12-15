@@ -1,0 +1,70 @@
+{
+  "regions": [
+    {
+      "region": "1400_1400",
+      "aucs": [
+        0.726,
+        0.612,
+        0.789,
+        0.468
+      ],
+      "corr_with_2d": [
+        0.217,
+        0.132,
+        0.21,
+        -0.117
+      ],
+      "picked_rot": 0,
+      "picked_auc": 0.726,
+      "best_auc": 0.789,
+      "fixed0_auc": 0.726,
+      "worst_auc": 0.468
+    },
+    {
+      "region": "300_300",
+      "aucs": [
+        0.463,
+        0.543,
+        0.436,
+        0.459
+      ],
+      "corr_with_2d": [
+        -0.051,
+        0.095,
+        -0.178,
+        -0.045
+      ],
+      "picked_rot": 90,
+      "picked_auc": 0.543,
+      "best_auc": 0.543,
+      "fixed0_auc": 0.463,
+      "worst_auc": 0.436
+    },
+    {
+      "region": "900_900",
+      "aucs": [
+        0.656,
+        0.636,
+        0.428,
+        0.672
+      ],
+      "corr_with_2d": [
+        0.176,
+        0.241,
+        -0.096,
+        0.294
+      ],
+      "picked_rot": 270,
+      "picked_auc": 0.672,
+      "best_auc": 0.672,
+      "fixed0_auc": 0.656,
+      "worst_auc": 0.428
+    }
+  ],
+  "picked_mean": 0.647,
+  "best_mean": 0.668,
+  "fixed0_mean": 0.615,
+  "worst_mean": 0.444,
+  "gap_to_oracle": -0.021,
+  "gain_vs_fixed0": 0.032
+}

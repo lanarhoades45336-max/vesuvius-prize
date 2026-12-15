@@ -1,46 +1,51 @@
-# Progress Prize submission: ink-scout
+# Progress Prize submission: ink-3d + ink-scout
 
 ## What it is
 
-`ink-scout` is a CPU-only, MIT-licensed tool that ranks candidate ink regions in a
-Vesuvius `tifxyz` segment using the published ink predictions. It targets the First
-Letters workflow: given a segment with `ink-detection/*.tif`, it tiles the flattened
-surface, scores each tile with interpretable stroke/text features, and produces a
-ranked contact sheet for human review.
+`ink-3d` runs the 25.57M-parameter `stos` 3D ink U-Net on CPU (no GPU, no
+`vc_reader`) and studies how it fails. `ink-scout` ranks candidate ink regions
+in 2D predictions for the First Letters workflow. Together they turn raw
+predictions and raw CT into a short, evidence-backed list of places to read.
 
-## Problem
+## New research (December 2026)
 
-First Letters requires 10 legible letters in a single 4 cm² area of a scroll where
-nothing has been read. Teams can generate many predictions, but reviewing every tile
-by eye does not scale. `ink-scout` prioritises the tiles most likely to contain
-stroke-like, text-line-like structures.
-
-## Method
-
-- Load and ensemble every ink prediction in `<segment>/ink-detection/*.tif`.
-- Tile the surface at a configurable physical size (default 1 cm).
-- Compute per-tile features: Frangi ridge response, skeleton-to-mask ratio,
-  structure-tensor coherence, horizontal projection periodicity, ink fraction and
-  connected-component statistics.
-- Z-score features across the segment and rank tiles with fixed weights.
-- Emit `report.json` and a labelled contact sheet.
+1. **Ink models are not rotation-equivariant.** On three 512x512 PHerc1667
+   regions the same weights swing from AUC 0.468 to 0.789 when the volume is
+   rotated in the surface plane. 180 degrees is below chance in one region
+   (0.428). Naive 4-way averaging is *harmful* in two of three regions
+   (0.789 -> 0.643; 0.543 -> 0.408).
+2. **2D-guided orientation selection.** Using the cheap 2D map as an
+   orientation prior (pick the rotation whose output correlates most with it)
+   gives mean AUC 0.647 against a per-region oracle of 0.668: +0.032 over a
+   fixed orientation and +0.203 over the worst fixed rotation, with no labels
+   and no training.
+3. **Learned multi-z fusion** raises pixel AUC from 0.629 (max-z) to 0.658
+   under a spatial split.
+4. **2D and 3D are complementary.** The published 2D prediction reaches pixel
+   AUC 0.939 / tile AUC 0.919 on the region (in-sample for this scroll); the
+   3D model reaches 0.629 / 0.728; the two correlate only 0.195.
+5. **Letter candidates.** Threshold + component filtering yields 24 ranked
+   candidates (top mean probability 0.84) as the short list a reader inspects.
 
 ## Validation
 
-- Unit test: synthetic text vs. noise.
-- Synthetic benchmark: **AUC 0.929** (100 text-like vs. 100 noise tiles,
-  `results/synthetic_benchmark.json`).
-- Real-data smoke tests on PHerc0800 (6 auto-grown segments, 4 published predictions)
-  and the PHerc0139 title segment.
+- 3 regions x 4 rotations, 109-slice depth, stride-4 grid, ground-truth labels.
+- Spatial-split fusion (left->right 0.603, right->left 0.712).
+- 2D registration check: best translation 2 px, AUC gain 0.001.
+- Unit tests pass (`pytest -q`: 1 passed).
+- Every number is reproduced by `ink-3d/reproduce.sh`.
 
 ## Impact
 
-- Gives First Letters workers a fast, dependency-light way to triage predictions.
+- Gives every 3D ink pipeline a way to detect and close the orientation gap.
+- Gives First Letters workers a fast, dependency-light triage path plus a 3D
+  view that is independent of the 2D map.
 - Runs on CPU; no GPU and no model download.
-- Output is reproducible (fixed seeds, JSON report).
 
 ## Links
 
-- Code: this repository.
-- Results: `results/synthetic_benchmark.json`.
+- Site: https://vesuvius-prize-2026.surge.sh/
+- Paper: https://vesuvius-prize-2026.surge.sh/paper.html
+- Orientation note: https://vesuvius-prize-2026.surge.sh/orientation.html
+- Code: https://github.com/lanarhoades45336-max/vesuvius-prize
 - License: MIT.

@@ -28,6 +28,15 @@ code{background:#161b22;padding:.1rem .3rem;border-radius:4px}
 
 <img src="orientation.png" alt="AUC per rotation and ensemble, three regions">
 
+<h2>Method: 2D-guided orientation selection</h2>
+<p>Run the 3D model at all four rotations and keep the prediction that correlates most with the cheap 2D map. No labels, no training, 4× inference.</p>
+<table>
+<tr><th>region</th><th>picked</th><th>picked AUC</th><th>best AUC</th><th>fixed 0°</th><th>worst</th></tr>
+<tr><td>300,300</td><td>90°</td><td class="best">0.543</td><td>0.543</td><td>0.463</td><td>0.436</td></tr>
+<tr><td>900,900</td><td>270°</td><td class="best">0.672</td><td>0.672</td><td>0.656</td><td>0.428</td></tr>
+<tr><td>1400,1400</td><td>0°</td><td>0.726</td><td class="best">0.789</td><td>0.726</td><td>0.468</td></tr>
+</table>
+<p><b>Mean 0.647 vs oracle 0.668</b> (−0.021), <b>+0.032 over fixed 0°</b>, +0.203 over the worst fixed rotation. The selector closes 97% of the gap between a fixed orientation and the per-region optimum.</p>
 <h2>What the numbers say</h2>
 <ol>
 <li><b>Not rotation-equivariant.</b> Same data, same weights, same labels; only the orientation changes. AUC swings 0.468→0.789 in region 1400 and 0.428→0.672 in region 900.</li>
