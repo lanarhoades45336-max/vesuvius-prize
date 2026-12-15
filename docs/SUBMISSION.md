@@ -18,7 +18,9 @@ predictions and raw CT into a short, evidence-backed list of places to read.
    orientation prior (pick the rotation whose output correlates most with it)
    gives mean AUC 0.7213 against a per-region oracle of 0.7417 on 16 regions:
    +0.078 over a fixed orientation and +0.348 over the worst fixed rotation
-   (a coarser 512² grid gives +0.017), with no labels and no training.
+   (a coarser 512² grid gives +0.017), with no labels and no training. On the
+   same 16 regions, argmax 2D correlation reaches 0.7214 vs stroke coherence
+   0.565 and their z-scored sum 0.675: the 2D prior is the best cheap signal.
 3. **Learned multi-z fusion** raises pixel AUC from 0.629 (max-z) to 0.658
    under a spatial split.
 4. **2D and 3D are complementary.** The published 2D prediction reaches pixel

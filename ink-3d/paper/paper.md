@@ -42,7 +42,7 @@ most with the cheap 2D map. No labels, no training, 4x inference.
 | 900,900 | 270 | 0.672 | 0.672 | 0.656 | 0.428 |
 | 1400,1400 | 0 | 0.726 | 0.789 | 0.726 | 0.468 |
 
-16 regions (256^2 tiles): mean 0.7213 vs a per-region oracle of 0.7417 (+0.078 over fixed 0, +0.348 over the worst); 13/16 picks are optimal. A coarser 512^2 grid (13 usable regions) gives +0.017; the first nine 512^2 regions gave +0.054.
+16 regions (256^2 tiles): mean 0.7213 vs a per-region oracle of 0.7417 (+0.078 over fixed 0, +0.348 over the worst); 13/16 picks are optimal. A coarser 512^2 grid (13 usable regions) gives +0.017; the first nine 512^2 regions gave +0.054. Label-free selectors compared on these 16 regions: argmax 2D correlation 0.7214 (97% of the oracle gain), argmax stroke coherence 0.565, their z-scored sum 0.675, soft weighting by 2D correlation 0.7219 — the 2D prior is the best cheap signal.
 
 ## 3. Multi-z fusion
 

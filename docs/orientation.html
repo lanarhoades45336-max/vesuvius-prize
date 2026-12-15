@@ -36,7 +36,7 @@ code{background:#161b22;padding:.1rem .3rem;border-radius:4px}
 <tr><td>900,900</td><td>270°</td><td class="best">0.672</td><td>0.672</td><td>0.656</td><td>0.428</td></tr>
 <tr><td>1400,1400</td><td>0°</td><td>0.726</td><td class="best">0.789</td><td>0.726</td><td>0.468</td></tr>
 </table>
-<p>16 regions (256² tiles): mean <b>0.7213 vs a per-region oracle of 0.7417</b> (<b>+0.078 over fixed 0°</b>, <b>+0.348 over the worst</b>); 13/16 picks are optimal. A coarser 512² grid (13 usable regions) gives +0.017; the first nine 512² regions gave +0.054.</p>
+<p>16 regions (256² tiles): mean <b>0.7213 vs a per-region oracle of 0.7417</b> (<b>+0.078 over fixed 0°</b>, <b>+0.348 over the worst</b>); 13/16 picks are optimal. A coarser 512² grid (13 usable regions) gives +0.017; the first nine 512² regions gave +0.054. Label-free selectors compared on these 16 regions: argmax 2D correlation <b>0.7214</b> (97% of the oracle gain), argmax stroke coherence 0.565, their z-scored sum 0.675, soft weighting by 2D correlation 0.7219 — the 2D prior is the best cheap signal.</p>
 <h2>What the numbers say</h2>
 <ol>
 <li><b>Not rotation-equivariant.</b> Same data, same weights, same labels; only the orientation changes. AUC swings 0.468→0.789 in region 1400 and 0.428→0.672 in region 900.</li>
