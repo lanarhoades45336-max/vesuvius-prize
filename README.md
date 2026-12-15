@@ -14,7 +14,7 @@ CPU-only tools for the Vesuvius Challenge: triage of 2D ink predictions and
 |---|---|
 | ink-scout triage, 42 PHerc1667 1 cm tiles | AUC 0.783, P@5 0.8, P@10 0.5, 2.9x ink enrichment |
 | ink-3d `stos` CPU, PHerc1667 2000x2000 | pixel AUC 0.708, tile AUC 0.728 |
-| published 2D prediction, same region | pixel AUC 0.443, tile AUC 0.433 |
+| published 2D prediction, same region (in-sample) | pixel AUC 0.939, tile AUC 0.919 |
 | z-slice ensemble, held-out right half | 0.714 -> **0.739** |
 
 ## Run

@@ -29,7 +29,8 @@ def main() -> int:
 
     prob = np.load(args.prob)
     y0, y1, x0, x1 = args.label_bbox
-    lab = np.load(args.labels)[y0:y1, x0:x1][:: args.stride, :: args.stride] > 0
+    lab_full = np.load(args.labels)
+    lab = lab_full[y0:y1, x0:x1][:: args.stride, :: args.stride] > 0
     if lab.shape != prob.shape[1:]:
         raise ValueError(f"label {lab.shape} does not match prob {prob.shape[1:]}")
 
@@ -56,7 +57,9 @@ def main() -> int:
         from PIL import Image
 
         Image.MAX_IMAGE_PIXELS = None
-        pub = np.asarray(Image.open(args.pred_2d))[y0:y1, x0:x1][:: args.stride, :: args.stride].astype(np.float32) / 255.0
+        pub_full = np.asarray(Image.open(args.pred_2d))
+        scale = pub_full.shape[0] // lab_full.shape[0]
+        pub = pub_full[y0 * scale:y1 * scale, x0 * scale:x1 * scale][:: args.stride * scale, :: args.stride * scale].astype(np.float32) / 255.0
         out["published2d_pixel_auc"] = float(roc_auc_score(lab.ravel(), pub.ravel()))
         if yt.sum() and (~yt).sum():
             out["published2d_tile_auc"] = float(roc_auc_score(yt, tile_means(pub).ravel()))

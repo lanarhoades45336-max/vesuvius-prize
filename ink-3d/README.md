@@ -6,11 +6,11 @@ PyTorch and NumPy.
 
 ## Why this exists
 
-The published 2D ink predictions are not uniformly good. On a 2000×2000 region
-of **PHerc1667** with ground-truth labels, the published 2.399 µm prediction is
-**anti-correlated** with the ink (pixel AUC 0.443), while the 3D CT model on the
-same region reaches **pixel AUC 0.708 / tile AUC 0.728**. The 3D model recovers
-letter strokes the 2D prediction misses.
+On a 2000×2000 region of **PHerc1667** with ground-truth labels, the published
+2D prediction reaches **pixel AUC 0.939 / tile AUC 0.919** (it is trained on
+this scroll, so the number is in-sample). The CPU 3D model reaches **0.629 /
+0.728**, and the two predictions correlate only **0.20**: the 3D model carries
+independent evidence that a 2D-only pipeline does not see.
 
 ![stos vs 2D](docs/stos_vs_2d.png)
 
@@ -21,8 +21,9 @@ Left: `stos` probability at the surface slice. Middle: ground-truth ink
 
 | model | pixel AUC | 1 cm tile AUC |
 |---|---|---|
-| `stos` 3D (CPU) | **0.708** | **0.728** |
-| published 2D prediction | 0.443 | 0.433 |
+| `stos` 3D (CPU), 2000×2000 | 0.629 | **0.728** |
+| `stos` 3D (CPU), 500×500 subregion | **0.708** | — |
+| published 2D prediction (in-sample) | **0.939** | **0.919** |
 
 Spatially held-out z-slice ensemble (fit on the left half, scored on the right
 half): single slice 0.714 → **0.739**
@@ -77,8 +78,9 @@ python -m ink3d.evaluate --prob /tmp/prob.npy --labels /tmp/l2.npy \
 - 8× flip TTA **hurts** this model (AUC 0.62 vs 0.73): the CT is directionally
   oriented (surface normal), so flipping z is out of distribution. Plain
   inference is the right default.
-- The published 2D prediction is anti-correlated on this region; always check
-  the sign against ground truth before trusting a 2D map.
+- The published prediction tif is at native resolution (4x the label grid).
+  Crop with `bbox * 4` and stride by `stride * 4`, or the comparison silently
+  scores a different region.
 
 ## License
 

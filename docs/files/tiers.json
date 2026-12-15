@@ -7,7 +7,7 @@
       "amount_usd": 150000,
       "deadline": "2027-01-10",
       "requirement": "A 3D ink-detection method evaluated on held-out scroll data.",
-      "evidence": "stos 25.57M 3D U-Net on CPU: pixel AUC 0.708, tile AUC 0.728 on PHerc1667; beats the published 2D map (0.443) on the same region.",
+      "evidence": "stos 25.57M 3D U-Net on CPU: pixel AUC 0.629 (0.708 on a 500x500 subregion), tile AUC 0.728 on PHerc1667; the published 2D map is 0.939 in-sample, and the two correlate only 0.20.",
       "status": "evidence-ready"
     },
     {
