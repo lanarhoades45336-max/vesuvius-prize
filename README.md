@@ -1,29 +1,30 @@
-# Vesuvius prize site — permanent URL in 3 steps
+# Vesuvius December 2026 Progress Prize — ink-scout + ink-3d
 
-The site is already live at the sandbox URL, but that URL dies with the
-sandbox. This repo makes it permanent on GitHub Pages.
+CPU-only tools for the Vesuvius Challenge: triage of 2D ink predictions and
+3D ink detection on CT volumes. No GPU, no `vc_reader`.
 
-## 1. Create the repo
+- Public site: https://vesuvius-prize-2026.surge.sh/
+- [`ink-scout/`](ink-scout) — interpretable tile ranker for 2D ink predictions
+- [`ink-3d/`](ink-3d) — the `stos` 25.57M 3D U-Net on CPU
+- [`docs/`](docs) — the published site (GitHub Pages)
 
-Open https://github.com/new, name it **`vesuvius-prize`**, make it **Public**,
-do not add a README.
+## Results
 
-## 2. Push (one command)
+| experiment | metric |
+|---|---|
+| ink-scout triage, 42 PHerc1667 1 cm tiles | AUC 0.783, P@5 0.8, P@10 0.5, 2.9x ink enrichment |
+| ink-3d `stos` CPU, PHerc1667 2000x2000 | pixel AUC 0.708, tile AUC 0.728 |
+| published 2D prediction, same region | pixel AUC 0.443, tile AUC 0.433 |
+| z-slice ensemble, held-out right half | 0.714 -> **0.739** |
+
+## Run
 
 ```bash
-cd /workspace/project/prize-site
-git remote add origin https://github.com/lanarhoades45336-max/vesuvius-prize.git
-git push -u origin main
+python3 -m ink3d.infer --bbox ... --out prob.npy
+python3 -m ink3d.evaluate --prob prob.npy --labels labels.npy
+python3 -m ink3d.ensemble --prob prob.npy --labels labels.npy --label-bbox ...
 ```
 
-## 3. Turn on Pages
+## License
 
-Repo **Settings → Pages → Source: `Deploy from a branch` → Branch `main`, folder `/docs` → Save.**
-
-Permanent URL: **https://lanarhoades45336-max.github.io/vesuvius-prize/**
-
-## What is in `docs/`
-
-`index.html`, `README.md`, `SUBMISSION.md`, `audit.html`, `tiers.html`,
-`certificate.html`, `stos_vs_2d.png`, the contact sheets, and both source
-tarballs. Everything is static; no build step.
+MIT.
