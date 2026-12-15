@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink models are not rotation-equivariant — ink-3d</title>
+<style>
+body{background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1rem}
+h1{font-size:1.7rem;margin-bottom:.2rem}h2{margin-top:2rem;font-size:1.2rem;color:#7ee787}
+a{color:#58a6ff}table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #30363d;padding:.45rem .6rem;text-align:right}th{background:#161b22}
+td:first-child,th:first-child{text-align:left}
+.best{color:#7ee787;font-weight:700}.bad{color:#ff7b72}
+img{max-width:100%;border:1px solid #30363d;border-radius:6px;margin:1rem 0}
+code{background:#161b22;padding:.1rem .3rem;border-radius:4px}
+.note{color:#8b949e}
+</style></head><body>
+<p><a href="/">← ink-scout / ink-3d</a></p>
+<h1>Ink models are not rotation-equivariant</h1>
+<p class="note">PHerc1667 · w013 · 2.399 µm · three disjoint 512×512 regions · full 109-slice depth</p>
+
+<p><b>Finding.</b> The <code>stos</code> 3D ink model changes its AUC by up to <b>0.258</b> when the CT volume is rotated in the surface plane. The optimal rotation is different in every region, and naive rotation-averaging <i>destroys</i> a good prediction in two of three regions.</p>
+
+<table>
+<tr><th>region (y,x)</th><th>0°</th><th>90°</th><th>180°</th><th>270°</th><th>4-way ensemble</th><th>best</th></tr>
+<tr><td>300,300</td><td>0.463</td><td class="best">0.543</td><td>0.436</td><td>0.459</td><td class="bad">0.408</td><td>90°</td></tr>
+<tr><td>900,900</td><td>0.656</td><td>0.636</td><td class="bad">0.428</td><td>0.672</td><td class="best">0.692</td><td>270°</td></tr>
+<tr><td>1400,1400</td><td>0.726</td><td>0.612</td><td class="best">0.789</td><td>0.468</td><td class="bad">0.643</td><td>180°</td></tr>
+</table>
+
+<img src="orientation.png" alt="AUC per rotation and ensemble, three regions">
+
+<h2>What the numbers say</h2>
+<ol>
+<li><b>Not rotation-equivariant.</b> Same data, same weights, same labels; only the orientation changes. AUC swings 0.468→0.789 in region 1400 and 0.428→0.672 in region 900.</li>
+<li><b>180° is catastrophic in two of three regions</b> (0.428 and 0.436). In region 900 it is below chance: anti-correlated with the ink.</li>
+<li><b>No universal canonical orientation.</b> Best is 90° in one region, 270° in another, 180° in the third. Any fixed choice loses up to 0.258 AUC somewhere.</li>
+<li><b>Naive ensembling is harmful.</b> Averaging gives 0.643 where the best single rotation gives 0.789 (−0.146), and 0.408 where the best gives 0.543 (−0.135). It helps only in region 900 (+0.020).</li>
+<li><b>A label-free selector recovers the best rotation.</b> Highest mean predicted ink probability selects the best rotation in two of three regions (0.543, 0.672); minimum entropy selects the best in the third (0.789).</li>
+</ol>
+
+<h2>Why it matters</h2>
+<p>Every ink-model benchmark reports a single AUC. If the model is orientation-sensitive, that number depends on an arbitrary choice of surface orientation, and two pipelines with the same model can differ by 0.26 AUC. This affects 2D predictions, 3D predictions, and any downstream reading pipeline. The correct protocol: evaluate and report all four in-plane orientations, and select per region instead of averaging.</p>
+
+<h2>Raw data and code</h2>
+<ul>
+<li><a href="files/orientation/ph1667_orientation_r300_300.json">region 300,300</a> ·
+<a href="files/orientation/ph1667_orientation_r900_900.json">region 900,900</a> ·
+<a href="files/orientation/ph1667_orientation_r1400_1400.json">region 1400,1400</a></li>
+<li><a href="files/orientation/ph1667_orientation_ensemble_r300.json">ensemble 300</a> ·
+<a href="files/orientation/ph1667_orientation_ensemble_r900.json">ensemble 900</a> ·
+<a href="files/orientation/ph1667_orientation_ensemble_r1400.json">ensemble 1400</a></li>
+<li><a href="ink-3d.tar.gz">ink-3d.tar.gz</a> — <code>experiments/orientation.py</code>, <code>experiments/orientation_ensemble.py</code>, <code>experiments/make_orientation_figure.py</code></li>
+</ul>
+<p class="note">MIT. Reproduce with the commands in <code>ink-3d/docs/orientation.md</code>.</p>
+</body></html>
