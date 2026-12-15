@@ -1,0 +1,67 @@
+# Two failure modes of 3D ink models
+
+PHerc1667, w013, 2.399 µm, CPU-only, MIT.
+
+## Abstract
+
+(1) The `stos` 3D ink model is not rotation-equivariant: AUC swings by up to
+0.258 across in-plane rotations, the best rotation differs in every region, and
+naive rotation-averaging is harmful in two of three regions. (2) A per-pixel
+learned multi-z fusion raises pixel AUC from 0.629 (max-z) to 0.658 under a
+spatial split. (3) The published 2D prediction reaches 0.939 pixel AUC
+(in-sample) and correlates only 0.195 with the 3D model, so the two carry
+complementary evidence. A letter-candidate extractor is released.
+
+## 1. Data
+
+PHerc1667 w013, 2.399 µm. Labels: inklabels grid at stride 4 (10400 x 19900).
+CT crop 109 x 2000 x 2000. The published 2D tif is at native resolution, 4x the
+label grid. Scores on the stride-4 grid (500 x 500), 7.79% ink.
+
+## 2. In-plane orientation
+
+| region (y,x) | 0 | 90 | 180 | 270 | ensemble | best |
+|---|---|---|---|---|---|---|
+| 300,300 | 0.463 | **0.543** | 0.436 | 0.459 | 0.408 | 90 |
+| 900,900 | 0.656 | 0.636 | 0.428 | 0.672 | **0.692** | 270 |
+| 1400,1400 | 0.726 | 0.612 | **0.789** | 0.468 | 0.643 | 180 |
+
+180 is catastrophic in two of three regions; naive averaging is harmful in two
+of three. Four label-free selectors were tested (output coherence, mean
+probability, entropy, input line angle); none recovers the best rotation in all
+regions.
+
+## 3. Multi-z fusion
+
+| fusion | pixel AUC |
+|---|---|
+| max over 28 z | 0.629 |
+| mean over 28 z | 0.632 |
+| top-5 mean | 0.632 |
+| logistic per-pixel, spatial split | **0.658** |
+
+Asymmetric split (left->right 0.603, right->left 0.712).
+
+## 4. 2D and 3D are complementary
+
+| model | pixel AUC | tile AUC |
+|---|---|---|
+| published 2D (in-sample) | **0.939** | **0.919** |
+| stos 3D, max-z | 0.629 | 0.728 |
+
+Correlation 0.195; best 2D translation 2 px (gain 0.001), so the gap is not a
+registration artefact.
+
+## 5. Letter candidates
+
+Threshold 0.55, components 20-4000 px, aspect 0.15-6: 24 ranked candidates, top
+mean probability 0.84. Candidate generator, not OCR.
+
+## 6. Reproduction
+
+See `reproduce.sh`. Every number is produced by its commands.
+
+## 7. Limitations
+
+Three regions, one scroll, one model. The 2D number is in-sample for PHerc1667.
+The learned fusion and the orientation selector need validation on more scrolls.

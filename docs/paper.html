@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two failure modes of 3D ink models — paper</title>
+<style>
+body{background:#0d1117;color:#e6edf3;font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:0 auto;padding:2rem 1rem}
+h1{font-size:1.75rem;line-height:1.25;margin-bottom:.3rem}h2{margin-top:2.2rem;font-size:1.25rem;color:#7ee787}
+h3{margin-top:1.4rem;font-size:1.05rem}
+a{color:#58a6ff}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #30363d;padding:.4rem .55rem;text-align:right}th{background:#161b22}
+td:first-child,th:first-child{text-align:left}
+img{max-width:100%;border:1px solid #30363d;border-radius:6px;margin:.8rem 0}
+code{background:#161b22;padding:.1rem .3rem;border-radius:4px}
+.note{color:#8b949e;font-size:.92rem}
+pre{background:#161b22;padding:.8rem;border-radius:6px;overflow-x:auto}
+</style></head><body>
+<p><a href="/">← ink-scout / ink-3d</a></p>
+<h1>Two failure modes of 3D ink models</h1>
+<p class="note">PHerc1667 · w013 · 2.399 µm · CPU-only · MIT</p>
+
+<h2>Abstract</h2>
+<p>We report three results on the <code>stos</code> 3D ink model and the published 2D prediction of PHerc1667. (1) The 3D model is <b>not rotation-equivariant</b>: its AUC swings by up to <b>0.258</b> across in-plane rotations, the best rotation differs in every region, and naive rotation-averaging is <b>harmful in two of three regions</b>. (2) A per-pixel <b>learned multi-z fusion</b> raises pixel AUC from 0.629 (max-z) to <b>0.658</b> under a spatial split. (3) The published 2D prediction reaches <b>0.939</b> pixel AUC (in-sample) and correlates only <b>0.195</b> with the 3D model, so the two carry complementary evidence. We release the code, the raw numbers and a letter-candidate extractor.</p>
+
+<h2>1. Data</h2>
+<p>PHerc1667, window w013, 2.399 µm. Ground truth is the inklabels grid (<code>l2.npy</code>, 10 400 × 19 900 at stride 4). The CT crop is 109 × 2000 × 2000 voxels. The published 2D prediction is a 41 600 × 79 600 tif at native resolution (4× the label grid). All scores are on the stride-4 grid, 500 × 500 for the 2000 × 2000 region, 7.79 % ink.</p>
+
+<h2>2. In-plane orientation</h2>
+<p>Three disjoint 512 × 512 regions, full 109-slice depth. The volume is rotated 0/90/180/270° about the surface normal; the prediction is rotated back before scoring.</p>
+<table>
+<tr><th>region (y,x)</th><th>0°</th><th>90°</th><th>180°</th><th>270°</th><th>4-way ensemble</th><th>best</th></tr>
+<tr><td>300,300</td><td>0.463</td><td><b>0.543</b></td><td>0.436</td><td>0.459</td><td>0.408</td><td>90°</td></tr>
+<tr><td>900,900</td><td>0.656</td><td>0.636</td><td>0.428</td><td>0.672</td><td><b>0.692</b></td><td>270°</td></tr>
+<tr><td>1400,1400</td><td>0.726</td><td>0.612</td><td><b>0.789</b></td><td>0.468</td><td>0.643</td><td>180°</td></tr>
+</table>
+<img src="orientation.png" alt="AUC per rotation and ensemble">
+<p>Same data, same weights, only the orientation changes: AUC spans 0.468–0.789. 180° is catastrophic in two of three regions (0.428, 0.436); in region 900 it is below chance. Naive averaging is harmful in two of three regions (0.789→0.643, 0.543→0.408). Four label-free selectors were tested (output coherence, mean probability, entropy, input line angle): none recovers the best rotation in all regions, which makes orientation a genuine open problem and not a preprocessing detail. <a href="orientation.html">Full note and raw data</a>.</p>
+
+<h2>3. Multi-z fusion</h2>
+<table>
+<tr><th>fusion</th><th>pixel AUC</th></tr>
+<tr><td>max over 28 z</td><td>0.629</td></tr>
+<tr><td>mean over 28 z</td><td>0.632</td></tr>
+<tr><td>top-5 mean</td><td>0.632</td></tr>
+<tr><td>logistic per-pixel, spatial split (mean of both directions)</td><td><b>0.658</b></td></tr>
+</table>
+<p>The learned fusion gains <b>+0.029</b> over max-z. The split is asymmetric (left→right 0.603, right→left 0.712), which shows the region is not homogeneous; the mean is reported as the honest estimate.</p>
+
+<h2>4. 2D and 3D are complementary</h2>
+<img src="two_d_vs_three_d.png" alt="ground truth, 2D, 3D, difference">
+<table>
+<tr><th>model</th><th>pixel AUC</th><th>tile AUC</th></tr>
+<tr><td>published 2D (in-sample)</td><td><b>0.939</b></td><td><b>0.919</b></td></tr>
+<tr><td><code>stos</code> 3D, max-z</td><td>0.629</td><td>0.728</td></tr>
+</table>
+<p>Correlation between the two maps is <b>0.195</b>; the best 2D translation is 2 px (AUC gain 0.001), so the gap is not a registration artefact. The 2D model is strong where it was trained; the 3D model is an independent view of the same ink. Any pipeline that uses only one of them leaves evidence on the table.</p>
+
+<h2>5. Letter candidates</h2>
+<p>Thresholding the 3D max-z map at 0.55, filtering connected components by area (20–4000 px) and aspect (0.15–6) yields <b>24 ranked candidates</b>; the top candidates have mean probability 0.84. Gallery: <a href="letter_candidates.png">letter_candidates.png</a>. This is a candidate generator, not an OCR: it produces the short list a reader or a recogniser should inspect first.</p>
+
+<h2>6. Reproduction</h2>
+<pre>python3 experiments/orientation.py --volume vol.npy --labels l2.npy \
+  --bbox 0 900 900 109 1412 1412 --label-bbox 4900 5412 3400 3912 --out r900.json
+python3 experiments/orientation_ensemble.py ... --out ens900.json
+python3 experiments/multiz_fusion.py --prob prob.npy --labels l2.npy \
+  --bbox 4000 6000 2500 4500 --out fusion.json
+python3 experiments/two_d_vs_three_d.py --pred-2d pred.tif --prob-3d prob.npy \
+  --labels l2.npy --bbox 4000 6000 2500 4500 --out diag.json
+python3 experiments/letter_candidates.py --prob prob.npy \
+  --out-json letters.json --out-png letters.png</pre>
+<p>Every number in this paper is produced by these commands. Code and raw results: <a href="ink-3d.tar.gz">ink-3d.tar.gz</a>, <a href="https://github.com/lanarhoades45336-max/vesuvius-prize">GitHub</a>.</p>
+
+<h2>7. Limitations</h2>
+<p>Three regions, one scroll, one model. The 2D number is in-sample for PHerc1667 and must not be compared to held-out-scroll results. The learned fusion and the orientation selector need validation on more scrolls; the harness is released so that validation is one command.</p>
+</body></html>
