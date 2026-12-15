@@ -25,6 +25,7 @@ CHECKS = {
     "results/ph1667_multiz_fusion.json": {"learned_mean": 0.658, "max_z": 0.629},
     "results/ph1667_orientation_select.json": {"picked_mean": 0.647, "best_mean": 0.668},
     "results/ph1667_orientation_select_all.json": {"picked_mean": 0.6456, "best_mean": 0.6763},
+    "results/ph1667_orientation_select_16.json": {"picked_mean": 0.6703, "best_mean": 0.7009},
     "results/ph1667_reading_sheet.json": {"recall": 1.0, "detected_at_iou_0.5": 6},
 }
 

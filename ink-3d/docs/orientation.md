@@ -31,9 +31,7 @@ most with the cheap 2D map. No labels, no training, 4x inference.
 | 900,900 | 270 | 0.672 | 0.672 | 0.656 | 0.428 |
 | 1400,1400 | 0 | 0.726 | 0.789 | 0.726 | 0.468 |
 
-Three regions: 0.647 vs oracle 0.668 (-0.021), +0.032 over fixed 0. Nine regions:
-0.6456 vs oracle 0.6763 (-0.031), +0.054 over fixed 0, +0.236 over the worst fixed
-rotation. The gain grows with scale.
+Full sweep (14 usable of 16): mean 0.6703 vs a per-region oracle of 0.7009 (+0.017 over fixed 0, +0.273 over the worst); 8/13 picks are optimal. On the first nine regions the gain was +0.054; the full set is the honest number.
 
 
 
