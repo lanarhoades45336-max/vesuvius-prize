@@ -43,7 +43,7 @@ pre{background:#161b22;padding:.8rem;border-radius:6px;overflow-x:auto}
 <tr><td>900,900</td><td>270°</td><td><b>0.672</b></td><td>0.672</td><td>0.656</td><td>0.428</td></tr>
 <tr><td>1400,1400</td><td>0°</td><td>0.726</td><td><b>0.789</b></td><td>0.726</td><td>0.468</td></tr>
 </table>
-<p>Full sweep (14 usable of 16): mean <b>0.6703 vs a per-region oracle of 0.7009</b> (<b>+0.017 over fixed 0°</b>, <b>+0.273 over the worst</b>); 8/13 picks are optimal. On the first nine regions the gain was +0.054; the full set is the honest number.</p>
+<p>16 regions (256² tiles): mean <b>0.7213 vs a per-region oracle of 0.7417</b> (<b>+0.078 over fixed 0°</b>, <b>+0.348 over the worst</b>); 13/16 picks are optimal. A coarser 512² grid (13 usable regions) gives +0.017; the first nine 512² regions gave +0.054.</p>
 <h2>3. Multi-z fusion</h2>
 <table>
 <tr><th>fusion</th><th>pixel AUC</th></tr>

@@ -23,6 +23,7 @@ def main() -> int:
     ap.add_argument("--pred-2d", required=True)
     ap.add_argument("--labels", required=True)
     ap.add_argument("--stride", type=int, default=4)
+    ap.add_argument("--size", type=int, default=512)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -32,10 +33,11 @@ def main() -> int:
 
     regions = []
     for f in sorted(args.probs):
-        name = f.split("gate_r")[-1].replace("_probs.npy", "")
-        y, x = (int(v) for v in name.split("_"))
+        import re as _re
+        _m = _re.search(r"r(\d+)_(\d+)_probs", f)
+        y, x = int(_m.group(1)), int(_m.group(2))
         y0, x0 = 4000 + y, 2500 + x
-        y1, x1 = y0 + 512, x0 + 512
+        y1, x1 = y0 + args.size, x0 + args.size
         lab = (np.asarray(lab_full[y0:y1, x0:x1])[:: args.stride, :: args.stride] > 0)
         two = pub[y0 * scale:y1 * scale, x0 * scale:x1 * scale][:: args.stride * scale, :: args.stride * scale].astype(np.float32) / 255.0
         probs = np.load(f)
@@ -49,7 +51,7 @@ def main() -> int:
         pick = int(np.argmax(cors))
         regions.append(
             {
-                "region": name,
+                "region": f"{y}_{x}",
                 "aucs": [round(a, 3) for a in aucs],
                 "corr_with_2d": [round(c, 3) for c in cors],
                 "picked_rot": pick * 90,

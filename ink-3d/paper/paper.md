@@ -42,7 +42,7 @@ most with the cheap 2D map. No labels, no training, 4x inference.
 | 900,900 | 270 | 0.672 | 0.672 | 0.656 | 0.428 |
 | 1400,1400 | 0 | 0.726 | 0.789 | 0.726 | 0.468 |
 
-Full sweep (14 usable of 16): mean 0.6703 vs a per-region oracle of 0.7009 (+0.017 over fixed 0, +0.273 over the worst); 8/13 picks are optimal. On the first nine regions the gain was +0.054; the full set is the honest number.
+16 regions (256^2 tiles): mean 0.7213 vs a per-region oracle of 0.7417 (+0.078 over fixed 0, +0.348 over the worst); 13/16 picks are optimal. A coarser 512^2 grid (13 usable regions) gives +0.017; the first nine 512^2 regions gave +0.054.
 
 ## 3. Multi-z fusion
 

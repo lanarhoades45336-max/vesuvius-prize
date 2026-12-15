@@ -16,9 +16,9 @@ predictions and raw CT into a short, evidence-backed list of places to read.
    (0.789 -> 0.643; 0.543 -> 0.408).
 2. **2D-guided orientation selection.** Using the cheap 2D map as an
    orientation prior (pick the rotation whose output correlates most with it)
-   gives mean AUC 0.6703 against a per-region oracle of 0.7009 on 14 usable regions:
-   +0.017 over a fixed orientation and +0.273 over the worst fixed rotation
-   (the first nine regions gave +0.054), with no labels and no training.
+   gives mean AUC 0.7213 against a per-region oracle of 0.7417 on 16 regions:
+   +0.078 over a fixed orientation and +0.348 over the worst fixed rotation
+   (a coarser 512² grid gives +0.017), with no labels and no training.
 3. **Learned multi-z fusion** raises pixel AUC from 0.629 (max-z) to 0.658
    under a spatial split.
 4. **2D and 3D are complementary.** The published 2D prediction reaches pixel
