@@ -1,0 +1,48 @@
+{
+  "bbox": [
+    0,
+    992,
+    0,
+    109,
+    1504,
+    512
+  ],
+  "label_bbox": [
+    4992,
+    5504,
+    2500,
+    3012
+  ],
+  "rotations": [
+    {
+      "rot90": 0,
+      "pixel_auc": 0.974760582486971,
+      "stroke_coherence": 0.16351434738399634,
+      "seconds": 59.4
+    },
+    {
+      "rot90": 90,
+      "pixel_auc": 0.7921669975398379,
+      "stroke_coherence": 0.09474107213826224,
+      "seconds": 48.5
+    },
+    {
+      "rot90": 180,
+      "pixel_auc": 0.8621517726044321,
+      "stroke_coherence": 0.10755595282613085,
+      "seconds": 50.5
+    },
+    {
+      "rot90": 270,
+      "pixel_auc": 0.2722404766522069,
+      "stroke_coherence": 0.07322034157993909,
+      "seconds": 51.1
+    }
+  ],
+  "ensemble_pixel_auc": 0.8507852821362281,
+  "ensemble_gain_vs_worst": 0.5785,
+  "ensemble_gain_vs_mean": 0.1255,
+  "canonical_choice_rot90": 0,
+  "canonical_choice_auc": 0.974760582486971,
+  "canonical_choice_is_best": true
+}

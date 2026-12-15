@@ -1,0 +1,35 @@
+{
+  "loo_accuracy": 0.0,
+  "results": [
+    {
+      "held_out": "N",
+      "pred": "T",
+      "conf": 1.0
+    },
+    {
+      "held_out": "O",
+      "pred": "T",
+      "conf": 1.0
+    },
+    {
+      "held_out": "T",
+      "pred": "N",
+      "conf": 0.493
+    },
+    {
+      "held_out": "A",
+      "pred": "N",
+      "conf": 0.95
+    },
+    {
+      "held_out": "I",
+      "pred": "A",
+      "conf": 1.0
+    },
+    {
+      "held_out": "K",
+      "pred": "O",
+      "conf": 1.0
+    }
+  ]
+}
