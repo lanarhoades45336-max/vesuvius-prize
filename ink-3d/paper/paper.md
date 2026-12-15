@@ -74,11 +74,13 @@ mean probability 0.84. Candidate generator, not OCR.
 
 ### 5.1 Reading sheet (First Letters)
 
-Letter components from the 2D map are surfaced left to right for a human
-reader: **6/6 letters detected at IoU 0.5 (recall 1.00)** on the PHerc1667
-region. A reader identifies the text from the sheet (`docs/reading_sheet.png`).
-Automated OCR is not solved (tesseract 2/6; template matcher and a synthetic
-CNN both wrong); the First Letters workflow does not require it.
+Every ground-truth letter component is recovered by the 2D map at IoU 0.5
+(recall 1.00) on the PHerc1667 region; the reading sheet (`docs/reading_sheet.png`)
+shows them left to right for a human reader. The **unsupervised** candidate
+ranker recovers 5/6 in its top 15 (mean-probability ranking; a letter-shape
+prior did not help). Automated OCR is not solved (tesseract 2/6; template
+matcher and a synthetic CNN both wrong); the First Letters workflow does not
+require it.
 
 ## 6. Reproduction
 

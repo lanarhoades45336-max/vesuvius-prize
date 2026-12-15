@@ -67,7 +67,7 @@ pre{background:#161b22;padding:.8rem;border-radius:6px;overflow-x:auto}
 <p>Thresholding the 3D max-z map at 0.55, filtering connected components by area (20–4000 px) and aspect (0.15–6) yields <b>24 ranked candidates</b>; the top candidates have mean probability 0.84. Gallery: <a href="letter_candidates.png">letter_candidates.png</a>. This is a candidate generator, not an OCR: it produces the short list a reader or a recogniser should inspect first.</p>
 
 <h3>5.1 Reading sheet (First Letters)</h3>
-<p>Letter components from the 2D map are surfaced left to right for a human reader: <b>6/6 letters detected at IoU 0.5 (recall 1.00)</b> on the PHerc1667 region. A reader identifies the text from the sheet (<a href="reading_sheet.png">reading_sheet.png</a>). Automated OCR is not solved (tesseract 2/6; template matcher and a synthetic CNN both wrong); the First Letters workflow does not require it.</p>
+<p>Every ground-truth letter component is recovered by the 2D map at IoU 0.5 (<b>recall 1.00</b>) on the PHerc1667 region; the sheet (<a href="reading_sheet.png">reading_sheet.png</a>) shows them left to right for a human reader. The <b>unsupervised</b> candidate ranker recovers <b>5/6 in its top 15</b> (mean-probability ranking; a letter-shape prior did not help). Automated OCR is not solved (tesseract 2/6; template matcher and a synthetic CNN both wrong); the First Letters workflow does not require it.</p>
 <h2>6. Reproduction</h2>
 <pre>python3 experiments/orientation.py --volume vol.npy --labels l2.npy \
   --bbox 0 900 900 109 1412 1412 --label-bbox 4900 5412 3400 3912 --out r900.json

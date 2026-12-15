@@ -24,9 +24,11 @@ predictions and raw CT into a short, evidence-backed list of places to read.
 4. **2D and 3D are complementary.** The published 2D prediction reaches pixel
    AUC 0.939 / tile AUC 0.919 on the region (in-sample for this scroll); the
    3D model reaches 0.629 / 0.728; the two correlate only 0.195.
-5. **Reading sheet (First Letters).** Letter components from the 2D map are
-   surfaced for a human reader: 6/6 letters detected at IoU 0.5 (recall 1.00)
-   on the PHerc1667 region; a reader identifies the text from the sheet.
+5. **Reading sheet (First Letters).** Every ground-truth letter component is
+   recovered by the 2D map at IoU 0.5 (recall 1.00); the unsupervised candidate
+   ranker recovers 5/6 in its top 15. A reader identifies the text from the
+   sheet. Automated OCR is not solved (tesseract 2/6; template and synthetic
+   CNN both wrong).
 
 ## Validation
 
