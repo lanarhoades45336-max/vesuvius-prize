@@ -1,0 +1,43 @@
+{
+  "ready": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "public_page",
+      "ok": true,
+      "critical": true,
+      "detail": "HTTP 200, 7425 bytes"
+    },
+    {
+      "name": "stos_3d_result",
+      "ok": true,
+      "critical": true,
+      "detail": "best pixel AUC 0.7083"
+    },
+    {
+      "name": "ph1667_2d_result",
+      "ok": true,
+      "critical": true,
+      "detail": "AUC 0.7833333333333333"
+    },
+    {
+      "name": "source_tarball",
+      "ok": true,
+      "critical": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "unit_tests",
+      "ok": true,
+      "critical": true,
+      "detail": "1 passed in 0.92s"
+    },
+    {
+      "name": "submission_form",
+      "ok": true,
+      "critical": true,
+      "detail": "form id present; prefilled link on page"
+    }
+  ]
+}

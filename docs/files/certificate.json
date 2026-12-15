@@ -1,0 +1,53 @@
+{
+  "certificate_id": "bd8d7677ca652dc420f4d2f9787c1093047f3ab3f39d00f9879fb0f280500949",
+  "artifacts": [
+    {
+      "path": "/",
+      "url": "https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/",
+      "bytes": 7685,
+      "sha256": "83dafddfda7d51fd53439cefe80f0864e54c98983157c5383e39f1c04ace2697"
+    },
+    {
+      "path": "/stos_vs_2d.png",
+      "url": "https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/stos_vs_2d.png",
+      "bytes": 247874,
+      "sha256": "e20e256b83b9c4d21bc8f67fac0a4dcf74c5f0aded738e96f676207ea977c6b4"
+    },
+    {
+      "path": "/files/ink-3d/ph1667_stos_cpu.json",
+      "url": "https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/files/ink-3d/ph1667_stos_cpu.json",
+      "bytes": 1180,
+      "sha256": "d50e3d28f39eb4b310c8ca2923c795696af731d4fc19f4deecb5fe8835dfa7c3"
+    },
+    {
+      "path": "/files/results/ph1667_validation.json",
+      "url": "https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/files/results/ph1667_validation.json",
+      "bytes": 15867,
+      "sha256": "229b995c6398ed4c71a89d38e58706b21b8dd029cd4505abafddd0870046e878"
+    },
+    {
+      "path": "/ink-3d.tar.gz",
+      "url": "https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/ink-3d.tar.gz",
+      "bytes": 521016,
+      "sha256": "6db57e7d39754c0866c2492376bcf8b42a66b231f8276a6dca3ce91c09cfa8c2"
+    },
+    {
+      "path": "/ink-scout.tar.gz",
+      "url": "https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/ink-scout.tar.gz",
+      "bytes": 138720,
+      "sha256": "de3fa1bc0faa466d00da144a3c8418301ca8c4563ce5b42cfdc895105397b869"
+    },
+    {
+      "path": "/audit.html",
+      "url": "https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/audit.html",
+      "bytes": 1241,
+      "sha256": "8869f43d0d123fa52f1721791d68cf957454c086a7675ee695764784727d97fa"
+    },
+    {
+      "path": "/tiers.html",
+      "url": "https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/tiers.html",
+      "bytes": 1431,
+      "sha256": "2b5d10d9e894c094bb41fb9958fd70116f919582696c3d775755476a3cc189e1"
+    }
+  ]
+}

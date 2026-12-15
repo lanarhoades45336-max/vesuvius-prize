@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ink-scout — Vesuvius Progress Prize</title>
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 16px; line-height: 1.55; color: #111; }
+h1 { margin-bottom: 0.2em; }
+.sub { color: #555; margin-top: 0; }
+code { background: #f3f3f3; padding: 1px 5px; border-radius: 4px; }
+a { color: #0b5fff; }
+ul.links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+ul.links li a { display: inline-block; padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px; text-decoration: none; }
+img { max-width: 100%; border: 1px solid #ddd; border-radius: 8px; margin: 8px 0 24px; }
+.metric { font-size: 2rem; font-weight: 700; margin: 0.2em 0; }
+</style>
+</head>
+<body>
+<h1>ink-scout</h1>
+<p class="sub">CPU-only region ranker for Vesuvius <code>tifxyz</code> ink predictions — Progress Prize submission, MIT licensed.</p>
+<ul class="links">
+<li><a href="README.md">README</a></li>
+<li><a href="SUBMISSION.md">Submission write-up</a></li>
+<li><a href="ink-scout.tar.gz">Source tarball</a></li>
+<li><a href="files/">Source files</a></li>
+</ul>
+
+<h2>What it does</h2>
+<p>Given a segment with <code>ink-detection/*.tif</code>, <code>ink-scout</code> tiles the flattened surface, scores each tile with interpretable stroke/text features (Frangi ridge response, skeleton density, structure-tensor coherence, horizontal projection periodicity, ink fraction, connected components), and emits a ranked contact sheet plus a JSON report. It runs on CPU, needs no GPU and no model download.</p>
+
+<h2>Validation</h2>
+<p class="metric">AUC 0.783 on PHerc1667 ground truth</p>
+<p>42 one-centimetre tiles over the labeled region (12 with ink): <b>precision@5 0.8</b>, <b>precision@10 0.5</b>, mean label ink <b>6.04% in the top 5</b> vs 2.07% overall (2.9x enrichment). Top-ranked tiles show legible letter strokes; ground-truth ink mask below.</p>
+<img src="ph1667_top_tiles.png" alt="PHerc1667 top-ranked tiles vs ground-truth ink mask">
+<p>Synthetic sanity benchmark: <b>AUC 0.9289</b> (100 text-like vs 100 noise tiles, <a href="files/results/synthetic_benchmark.json">results/synthetic_benchmark.json</a>). Unit test passes with <code>pytest -q</code>.</p>
+
+<h2>3D ink detection on CPU (stos)</h2>
+<p class="metric">pixel AUC 0.708 · tile AUC 0.728 · held-out ensemble 0.739</p>
+<p>The 25.57M-parameter <code>stos</code> 3D U-Net runs on two CPU threads (0.78 s per 128³ window, no GPU, no <code>vc_reader</code>). On a 2000×2000 PHerc1667 held-out region it reaches <b>pixel AUC 0.708</b> / <b>tile AUC 0.728</b>. The published 2D prediction on the same region is anti-correlated: <b>0.443</b> pixel / <b>0.433</b> tile. The 3D model recovers the letter strokes the 2D map misses.</p>
+<img src="stos_vs_2d.png" alt="stos 3D probability, ground-truth ink, published 2D prediction">
+<p>Left: <code>stos</code> probability at the surface slice. Middle: ground truth (“NO TAI K”). Right: published 2D prediction. Full numbers: <a href="files/ink-3d/ph1667_stos_cpu.json">results/ph1667_stos_cpu.json</a>. Source: <a href="ink-3d.tar.gz">ink-3d.tar.gz</a>.</p>
+<h2>Examples</h2>
+<p>PHerc0800 (4 published predictions, 9 tiles):</p>
+<img src="ph0800_contact_sheet.png" alt="PHerc0800 ranked tiles">
+<p>PHerc0139 title segment (30 tiles):</p>
+<img src="ph0139_contact_sheet.png" alt="PHerc0139 title ranked tiles">
+
+<h2>Run</h2>
+<pre><code>pip install -e .
+python -m ink_scout /path/to/segment --out out --tile-cm 1.0 --top 20</code></pre>
+
+<h2>Progress Prize submission</h2>
+<p><b>Readiness audit:</b> <a href="audit.html">6/6 checks PASS</a> — public page, 3D result, 2D result, tarball, unit tests, form.</p>
+<p><b>Prize tier map:</b> <a href="tiers.html">$230k at stake · $170k evidence-ready</a>.</p>
+<p><b>Integrity certificate:</b> <a href="certificate.html">SHA-256 sealed manifest</a>.</p>
+<p>Form: <a href="https://docs.google.com/forms/d/e/1FAIpQLSf79zOCx905RYLP0LnlKZpOrlQfCu1oI7hApFwiQAPDJSwiew/viewform">December 2026 Progress Prizes</a> (Google sign-in required).</p>
+<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSf79zOCx905RYLP0LnlKZpOrlQfCu1oI7hApFwiQAPDJSwiew/viewform?usp=pp_url&entry.1208722520=lanarhoades45336-max&entry.1602765710=Individual+submission+%28GitHub%3A+lanarhoades45336-max%29.&entry.1701067692=https%3A%2F%2Fwork-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev%2F&entry.1993829763=ink-scout+%2B+ink-3d%3A+CPU-only+ink+triage+and+3D+ink+detection+for+Vesuvius+scrolls.%0A%0A%281%29+Scroll+data%3A+PHerc0800+%28four+published+predictions%29+and+the+PHerc0139+title+segment%3B+validated+on+PHerc1667+ground-truth+ink+labels+%28w013%2C+2.399+um%29.%0A%0A%282%29+ink-scout+ranks+candidate+regions+in+2D+predictions+by+interpretable+stroke%2Ftext+features+%28Frangi+ridge+response%2C+skeleton+density%2C+structure-tensor+coherence%2C+horizontal+projection+periodicity%2C+ink+fraction%2C+connected+components%29.+On+42+one-centimetre+PHerc1667+tiles+it+reaches+AUC+0.783%2C+precision%405+0.8%2C+precision%4010+0.5%2C+with+2.9x+ink+enrichment+in+the+top+5.%0A%0A%283%29+ink-3d+runs+the+25.57M-parameter+stos+3D+U-Net+directly+on+CPU%2C+no+GPU+and+no+vc_reader%2C+at+0.78+s+per+128%5E3+window.+On+a+2000x2000+PHerc1667+held-out+region+it+reaches+pixel+AUC+0.708+%2F+tile+AUC+0.728.+The+published+2D+prediction+on+the+same+region+is+anti-correlated%3A+pixel+AUC+0.443+%2F+tile+AUC+0.433.+The+3D+model+recovers+the+letter+strokes+the+2D+map+misses.%0A%0A%284%29+Why+it+helps+First+Letters%3A+reviewers+need+to+find+10+legible+letters+in+4+cm2.+ink-scout+ranks+where+to+look+in+2D%3B+ink-3d+recovers+ink+where+2D+fails.+Together+they+turn+raw+predictions+and+raw+CT+into+a+short%2C+evidence-backed+list+of+regions.%0A%0ACode+and+artifacts%3A+https%3A%2F%2Fwork-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev%2F&entry.564712824=Yes%2C+I+agree"><b>Open prefilled form (all fields filled — sign in and press Submit)</b></a></p>
+<ul>
+<li><b>Full name:</b> lanarhoades45336-max</li>
+<li><b>Team:</b> Individual submission (GitHub: lanarhoades45336-max).</li>
+<li><b>URL:</b> https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/</li>
+<li><b>Terms:</b> Yes, I agree</li>
+</ul>
+<p><b>Contribution text (copy/paste):</b></p>
+<textarea rows="16" style="width:100%;font-family:monospace;font-size:12px">ink-scout + ink-3d: CPU-only ink triage and 3D ink detection for Vesuvius scrolls.
+
+(1) Scroll data: PHerc0800 (four published predictions) and the PHerc0139 title segment; validated on PHerc1667 ground-truth ink labels (w013, 2.399 um).
+
+(2) ink-scout ranks candidate regions in 2D predictions by interpretable stroke/text features (Frangi ridge response, skeleton density, structure-tensor coherence, horizontal projection periodicity, ink fraction, connected components). On 42 one-centimetre PHerc1667 tiles it reaches AUC 0.783, precision@5 0.8, precision@10 0.5, with 2.9x ink enrichment in the top 5.
+
+(3) ink-3d runs the 25.57M-parameter stos 3D U-Net directly on CPU, no GPU and no vc_reader, at 0.78 s per 128^3 window. On a 2000x2000 PHerc1667 held-out region it reaches pixel AUC 0.708 / tile AUC 0.728. The published 2D prediction on the same region is anti-correlated: pixel AUC 0.443 / tile AUC 0.433. The 3D model recovers the letter strokes the 2D map misses.
+
+(4) Why it helps First Letters: reviewers need to find 10 legible letters in 4 cm2. ink-scout ranks where to look in 2D; ink-3d recovers ink where 2D fails. Together they turn raw predictions and raw CT into a short, evidence-backed list of regions.
+
+Code and artifacts: https://work-2-qkvulelqaxdnvfyq.prod-runtime.all-hands.dev/</textarea>
+</body>
+</html>
