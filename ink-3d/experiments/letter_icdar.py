@@ -47,7 +47,21 @@ def binarize(a: np.ndarray) -> np.ndarray:
     return b.astype(np.float32)
 
 
-def load_split(json_path: str, image_root: str, classes: list[str], keep=None, binarise: bool = False, size: int = 32):
+def stylise(arr: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    from scipy import ndimage as ndi
+    b = binarize(arr)
+    r = rng.random()
+    if r < 0.35:
+        b = ndi.binary_dilation(b, iterations=1).astype(np.float32)
+    elif r < 0.7:
+        b = ndi.binary_erosion(b, iterations=1).astype(np.float32)
+    b = ndi.gaussian_filter(b, rng.uniform(0.3, 1.2))
+    b = b + rng.normal(0, rng.uniform(0.02, 0.12), b.shape)
+    b = ndi.rotate(b, rng.uniform(-12, 12), reshape=False, order=1)
+    return b.astype(np.float32)
+
+
+def load_split(json_path: str, image_root: str, classes: list[str], keep=None, binarise: bool = False, style: bool = False, size: int = 32):
     d = json.load(open(json_path))
     name = {c["id"]: c["name"] for c in d["categories"]}
     idx = {c: i for i, c in enumerate(classes)}
@@ -60,6 +74,7 @@ def load_split(json_path: str, image_root: str, classes: list[str], keep=None, b
     for a in d["annotations"]:
         by_img.setdefault(a["image_id"], []).append(a)
     X, y = [], []
+    rng = np.random.default_rng(1234)
     for img in d["images"]:
         if keep is not None and img["id"] not in keep:
             continue
@@ -84,6 +99,8 @@ def load_split(json_path: str, image_root: str, classes: list[str], keep=None, b
             arr = np.asarray(crop, dtype=np.float32)
             if binarise:
                 arr = binarize(arr)
+            if style:
+                arr = stylise(arr, rng)
             arr = (arr - arr.mean()) / (arr.std() + 1e-6)
             X.append(arr)
             y.append(idx[lab])
@@ -109,6 +126,7 @@ def main() -> int:
     ap.add_argument("--epochs", type=int, default=4)
     ap.add_argument("--out", default="results/letter_icdar.pt")
     ap.add_argument("--binarise", action="store_true")
+    ap.add_argument("--style", action="store_true")
     args = ap.parse_args()
     classes = [".", "?", "α", "β", "γ", "δ", "ε", "ζ", "η", "θ", "ι", "κ", "λ", "μ", "ν", "ξ", "ο", "π", "ρ", "σ", "τ", "υ", "φ", "χ", "ψ", "ω", "ϲ"]
     meta = json.load(open(f"{ROOT}/2a.Training/HomerCompTraining.json"))
@@ -117,8 +135,8 @@ def main() -> int:
     rng.shuffle(ids)
     val_ids = set(ids[:30])
     train_ids = set(ids[30:])
-    Xtr, ytr = load_split(f"{ROOT}/2a.Training/HomerCompTraining.json", f"{ROOT}/2a.Training/images", classes, keep=train_ids, binarise=args.binarise)
-    Xte, yte = load_split(f"{ROOT}/2a.Training/HomerCompTraining.json", f"{ROOT}/2a.Training/images", classes, keep=val_ids, binarise=args.binarise)
+    Xtr, ytr = load_split(f"{ROOT}/2a.Training/HomerCompTraining.json", f"{ROOT}/2a.Training/images", classes, keep=train_ids, binarise=args.binarise, style=args.style)
+    Xte, yte = load_split(f"{ROOT}/2a.Training/HomerCompTraining.json", f"{ROOT}/2a.Training/images", classes, keep=val_ids, binarise=args.binarise, style=args.style)
     print("train", Xtr.shape, "val", Xte.shape, flush=True)
     Xtr = torch.from_numpy(Xtr)
     ytr = torch.from_numpy(ytr)

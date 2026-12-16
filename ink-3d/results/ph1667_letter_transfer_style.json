@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "gt": "ν",
+      "pred": "α",
+      "conf": 0.146,
+      "pred_inv": "κ",
+      "conf_inv": 0.257
+    },
+    {
+      "gt": "ο",
+      "pred": "ε",
+      "conf": 0.151,
+      "pred_inv": "ο",
+      "conf_inv": 0.149
+    },
+    {
+      "gt": "τ",
+      "pred": "ν",
+      "conf": 0.306,
+      "pred_inv": "α",
+      "conf_inv": 0.136
+    },
+    {
+      "gt": "α",
+      "pred": "ο",
+      "conf": 0.128,
+      "pred_inv": "ν",
+      "conf_inv": 0.317
+    },
+    {
+      "gt": "ι",
+      "pred": "τ",
+      "conf": 0.153,
+      "pred_inv": "ν",
+      "conf_inv": 0.136
+    },
+    {
+      "gt": "κ",
+      "pred": "π",
+      "conf": 0.264,
+      "pred_inv": "η",
+      "conf_inv": 0.174
+    }
+  ],
+  "accuracy": 0.0,
+  "accuracy_inverted": 0.16666666666666666,
+  "binarised": true
+}

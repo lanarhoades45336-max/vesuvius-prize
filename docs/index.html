@@ -39,7 +39,7 @@ img { max-width: 100%; border: 1px solid #ddd; border-radius: 8px; margin: 8px 0
 <p class="metric">pixel AUC 0.708 · tile AUC 0.728 · held-out ensemble 0.739</p>
 <p>The 25.57M-parameter <code>stos</code> 3D U-Net runs on two CPU threads (0.78 s per 128³ window, no GPU, no <code>vc_reader</code>). On a 2000×2000 PHerc1667 held-out region it reaches <b>pixel AUC 0.629</b> / <b>tile AUC 0.728</b>. The published 2D prediction on the same region reaches <b>pixel AUC 0.939</b> / <b>tile AUC 0.919</b> (it is trained on this scroll, so that number is in-sample). The two predictions correlate only 0.20: the 3D model carries independent signal.</p>
 <img src="stos_vs_2d.png" alt="stos 3D probability, ground-truth ink, published 2D prediction">
-<p>Left: <code>stos</code> probability at the surface slice. Middle: ground truth (“NO TAI K”). Right: published 2D prediction. Full numbers: <a href="files/ink-3d/ph1667_stos_cpu.json">results/ph1667_stos_cpu.json</a>. Source: <a href="ink-3d.tar.gz">ink-3d.tar.gz</a>.</p>
+<p>Left: <code>stos</code> probability at the surface slice. Middle: ground truth (“Ν Τ Ο Α Ι Κ”). Right: published 2D prediction. Full numbers: <a href="files/ink-3d/ph1667_stos_cpu.json">results/ph1667_stos_cpu.json</a>. Source: <a href="ink-3d.tar.gz">ink-3d.tar.gz</a>.</p>
 <h2>Examples</h2>
 <p>PHerc0800 (4 published predictions, 9 tiles):</p>
 <img src="ph0800_contact_sheet.png" alt="PHerc0800 ranked tiles">

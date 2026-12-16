@@ -9,7 +9,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 Image.MAX_IMAGE_PIXELS = None
-GT = "ν ο τ α ι κ".split()
+GT = "ν τ ο α ι κ".split()
 OFFSETS = [(0, 0), (184, 103), (-8, 102), (178, 227), (335, 280), (186, 314)]
 
 
@@ -42,8 +42,7 @@ def main() -> int:
     if not anchor:
         print("anchor not found")
         return 1
-    ay, ax = anchor[0], anchor[1]
-    boxes = [(ay + dy, ax + dx) for dy, dx in OFFSETS]
+    boxes = hit
 
     import argparse
     ap = argparse.ArgumentParser()
@@ -58,11 +57,11 @@ def main() -> int:
     net.load_state_dict(ck["state"])
     net.eval()
     rows = []
-    for (by, bx), gt in zip(boxes, GT):
+    for (by, bx, bh, bw), gt in zip(boxes, GT):
         h, w = 32, 32
         Y, X = 4000 + by * 4, 2500 + bx * 4
-        pad_y, pad_x = int(4 * 8), int(4 * 8)
-        crop = pub[max(0, Y * scale - pad_y):(Y + 4 * 32) * scale + pad_y, max(0, X * scale - pad_x):(X + 4 * 32) * scale + pad_x]
+        pad_y, pad_x = int(0.12 * 4 * bh * scale), int(0.12 * 4 * bw * scale)
+        crop = pub[max(0, Y * scale - pad_y):(Y + 4 * bh) * scale + pad_y, max(0, X * scale - pad_x):(X + 4 * bw) * scale + pad_x]
         img = Image.fromarray(crop).convert("L").resize((h, w))
         arr = np.asarray(img, dtype=np.float32)
         if args.binarise:

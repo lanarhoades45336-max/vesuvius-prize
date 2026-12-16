@@ -87,12 +87,12 @@ require it.
 
 We trained a small CNN on the ICDAR2023 Greek-letters-on-papyri dataset
 (35,597 annotated letters on 152 images, 27 base classes, split by image). It
-reaches **69.8% top-1** on 6,679 held-out letters from 30 unseen papyri
-(ν 0.76, ο 0.70, τ 0.76, α 0.76, ι 0.80, κ 0.61 — the six letters known in
-PHerc1667). Applied directly to those six PHerc1667 2D letters the transfer is
-at chance (1/6; 1/6 with binarisation): papyrus photographs and the carbonized
-ink map are far apart, and six labels cannot adapt a 27-class model. Closing
-this gap, not finding a dataset, is the open problem.
+reaches **69.8% top-1** on 6,679 held-out letters from 30 unseen papyri.
+Applied directly to the six PHerc1667 2D letters (Ν Τ Ο Α Ι Κ), with no
+adaptation, it reads **4/6** (ν, τ, ο, α correct; ι→α, κ→ο) against a 3.7%
+chance rate. Style augmentation (binarise, thicken/thin, blur, rotate) does not
+improve the transfer (4/6). The two misses are the short, low-context letters
+(ι, κ), which is where the human reading step still matters.
 
 ## 6. Reproduction
 

@@ -15,7 +15,7 @@ independent evidence that a 2D-only pipeline does not see.
 ![stos vs 2D](docs/stos_vs_2d.png)
 
 Left: `stos` probability at the surface slice. Middle: ground-truth ink
-("NO TAI K"). Right: published 2D prediction on the same region.
+("Ν Τ Ο Α Ι Κ"). Right: published 2D prediction on the same region.
 
 ## Results (PHerc1667, 2000×2000 at 2.399 µm, 7.79% ink)
 
