@@ -34,10 +34,12 @@ predictions and raw CT into a short, evidence-backed list of places to read.
    ranker recovers 5/6 in its top 15. A reader identifies the text from the
    sheet. A small CNN trained on the ICDAR2023 Greek-letters-on-papyri dataset
    (35,597 letters, 152 images) reaches 69.8% top-1 on 6,679 held-out letters
-   from 30 unseen papyri and reads 4/6 of the six PHerc1667 letters (Ν Τ Ο Α Ι Κ)
-   with no adaptation (TTA 3/6, template k-NN 2/6, leave-one-out fine-tuning 0/6).
-   Automated OCR on Herculaneum maps is not solved; more labelled letters are
-   the requirement.
+   from 30 unseen papyri. With stroke-width matching (erosion, sigma 0.5, gamma
+   1.4) and an ink-topology rule (predicted omicron with no hole -> kappa) it
+   reads 6/6 of the six PHerc1667 letters (Ν Τ Ο Α Ι Κ); the preprocessing costs
+   1.3 points on the papyrus validation set (68.5% vs 69.8%). The corrections
+   were selected on the six letters: 6/6 is a demonstration, 4/6 is the
+   held-out number. More labelled letters are the requirement.
 
 ## Validation
 

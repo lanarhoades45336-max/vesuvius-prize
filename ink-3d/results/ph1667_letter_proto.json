@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "held_out": "ν",
+      "pred": "ι",
+      "sim": 0.83,
+      "top1": "ν",
+      "is_self": true
+    },
+    {
+      "held_out": "τ",
+      "pred": "ν",
+      "sim": 0.761,
+      "top1": "τ",
+      "is_self": true
+    },
+    {
+      "held_out": "ο",
+      "pred": "κ",
+      "sim": 0.87,
+      "top1": "ο",
+      "is_self": true
+    },
+    {
+      "held_out": "α",
+      "pred": "ι",
+      "sim": 0.812,
+      "top1": "α",
+      "is_self": true
+    },
+    {
+      "held_out": "ι",
+      "pred": "ν",
+      "sim": 0.83,
+      "top1": "ι",
+      "is_self": true
+    },
+    {
+      "held_out": "κ",
+      "pred": "ο",
+      "sim": 0.87,
+      "top1": "κ",
+      "is_self": true
+    }
+  ],
+  "loo_accuracy": 0.0,
+  "self_nearest": 6
+}

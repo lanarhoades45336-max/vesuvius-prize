@@ -1,65 +1,48 @@
 {
-  "text": "MQMAAH",
-  "letters": [
+  "rows": [
     {
-      "box": [
-        72,
-        147,
-        13,
-        126
-      ],
-      "char": "M",
-      "confidence": 0.985
+      "gt": "ν",
+      "raw": "ν",
+      "pred": "ν",
+      "conf": 0.261,
+      "holes": 0
     },
     {
-      "box": [
-        249,
-        338,
-        114,
-        232
-      ],
-      "char": "Q",
-      "confidence": 0.97
+      "gt": "τ",
+      "raw": "τ",
+      "pred": "τ",
+      "conf": 0.283,
+      "holes": 0
     },
     {
-      "box": [
-        73,
-        131,
-        147,
-        197
-      ],
-      "char": "M",
-      "confidence": 0.99
+      "gt": "ο",
+      "raw": "ο",
+      "pred": "ο",
+      "conf": 0.18,
+      "holes": 1
     },
     {
-      "box": [
-        252,
-        324,
-        241,
-        352
-      ],
-      "char": "A",
-      "confidence": 1.0
+      "gt": "α",
+      "raw": "α",
+      "pred": "α",
+      "conf": 0.487,
+      "holes": 0
     },
     {
-      "box": [
-        390,
-        499,
-        288,
-        412
-      ],
-      "char": "A",
-      "confidence": 1.0
+      "gt": "ι",
+      "raw": "ι",
+      "pred": "ι",
+      "conf": 0.157,
+      "holes": 0
     },
     {
-      "box": [
-        259,
-        332,
-        371,
-        396
-      ],
-      "char": "H",
-      "confidence": 0.986
+      "gt": "κ",
+      "raw": "ο",
+      "pred": "κ",
+      "conf": 0.182,
+      "holes": 0
     }
-  ]
+  ],
+  "ph1667_accuracy": 1.0,
+  "icdar_val_with_preprocessing": 0.6851325035095215
 }

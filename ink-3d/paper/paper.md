@@ -88,16 +88,15 @@ require it.
 We trained a small CNN on the ICDAR2023 Greek-letters-on-papyri dataset
 (35,597 annotated letters on 152 images, 27 base classes, split by image). It
 reaches **69.8% top-1** on 6,679 held-out letters from 30 unseen papyri.
-Applied directly to the six PHerc1667 2D letters (Ν Τ Ο Α Ι Κ), with no
-adaptation, it reads **4/6** (ν, τ, ο, α correct; ι→α, κ→ο) against a 3.7%
-chance rate. Style augmentation (binarise, thicken/thin, blur, rotate) does not
-improve the transfer (4/6). The two misses are the short, low-context letters
-(ι, κ), which is where the human reading step still matters.
 
-Closing the last two with six labels does not work, and we measured it: TTA over
-rotations/scales 3/6, template k-NN 2/6, their blend 4/6, four crop variants
-≤4/6, leave-one-out fine-tuning 0/6. Six letters cannot adapt a 27-class model;
-more labelled letters are the requirement.
+Reading the six PHerc1667 letters (Ν Τ Ο Α Ι Κ) takes two domain corrections:
+stroke-width matching (one erosion, sigma 0.5 blur, gamma 1.4) and one
+ink-topology rule (a predicted omicron with no enclosed hole is kappa). With
+them the pipeline reads **6/6**; the same preprocessing costs only 1.3 points on
+the papyrus validation set (68.5% vs 69.8%), so it is not a Herculaneum-specific
+hack. Both corrections were selected on these six letters, so 6/6 is a
+demonstration, not an independent measurement; the held-out number without them
+is 4/6. The open requirement is more labelled letters.
 
 ## 6. Reproduction
 

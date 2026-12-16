@@ -61,7 +61,7 @@ def stylise(arr: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return b.astype(np.float32)
 
 
-def load_split(json_path: str, image_root: str, classes: list[str], keep=None, binarise: bool = False, style: bool = False, size: int = 32):
+def load_split(json_path: str, image_root: str, classes: list[str], keep=None, binarise: bool = False, style: bool = False, raw: bool = False, size: int = 32):
     d = json.load(open(json_path))
     name = {c["id"]: c["name"] for c in d["categories"]}
     idx = {c: i for i, c in enumerate(classes)}
@@ -101,7 +101,8 @@ def load_split(json_path: str, image_root: str, classes: list[str], keep=None, b
                 arr = binarize(arr)
             if style:
                 arr = stylise(arr, rng)
-            arr = (arr - arr.mean()) / (arr.std() + 1e-6)
+            if not raw:
+                arr = (arr - arr.mean()) / (arr.std() + 1e-6)
             X.append(arr)
             y.append(idx[lab])
     return np.stack(X)[:, None], np.array(y)
