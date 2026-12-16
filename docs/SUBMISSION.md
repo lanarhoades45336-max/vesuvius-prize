@@ -32,8 +32,10 @@ predictions and raw CT into a short, evidence-backed list of places to read.
 5. **Reading sheet (First Letters).** Every ground-truth letter component is
    recovered by the 2D map at IoU 0.5 (recall 1.00); the unsupervised candidate
    ranker recovers 5/6 in its top 15. A reader identifies the text from the
-   sheet. Automated OCR is not solved (tesseract 2/6; template and synthetic
-   CNN both wrong).
+   sheet. A small CNN trained on the ICDAR2023 Greek-letters-on-papyri dataset
+   (35,597 letters, 152 images) reaches 69.8% top-1 on 6,679 held-out letters
+   from 30 unseen papyri; on the six PHerc1667 letters it transfers at 1/6
+   (domain gap). Automated OCR on Herculaneum maps is not solved.
 
 ## Validation
 

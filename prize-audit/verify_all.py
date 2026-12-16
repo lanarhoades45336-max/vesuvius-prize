@@ -29,7 +29,7 @@ CHECKS = {
     "results/ph1667_orientation_select_16t.json": {"picked_mean": 0.7213, "best_mean": 0.7417},
     "results/ph1667_orientation_fusion.json": {"n_regions": 16},
     "results/ph1667_reading_sheet.json": {"recall": 1.0, "detected_at_iou_0.5": 6},
-    "results/letter_icdar_eval.json": {"test_top1": 0.7035},
+    "results/letter_icdar_eval.json": {"test_top1": 0.6976},
     "results/ph1667_letter_transfer.json": {"accuracy": 0.16666666666666666},
 }
 

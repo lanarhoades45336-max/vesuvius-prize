@@ -156,7 +156,7 @@ def main() -> int:
             per[c] = round(float((pred[m] == yte[m]).float().mean()), 3)
     print("per-class", json.dumps(per, ensure_ascii=False))
     torch.save({"state": net.state_dict(), "classes": classes}, args.out)
-    json.dump({"test_top1": acc, "n_test": len(yte), "n_train": len(ytr), "per_class": per}, open("results/letter_icdar_eval.json", "w"), indent=2)
+    json.dump({"test_top1": acc, "n_test": len(yte), "n_train": len(ytr), "per_class": per}, open(args.out.replace(".pt", "_eval.json"), "w"), indent=2)
     return 0
 
 
