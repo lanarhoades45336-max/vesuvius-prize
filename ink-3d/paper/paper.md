@@ -78,9 +78,21 @@ Every ground-truth letter component is recovered by the 2D map at IoU 0.5
 (recall 1.00) on the PHerc1667 region; the reading sheet (`docs/reading_sheet.png`)
 shows them left to right for a human reader. The **unsupervised** candidate
 ranker recovers 5/6 in its top 15 (mean-probability ranking; a letter-shape
-prior did not help). Automated OCR is not solved (tesseract 2/6; template
-matcher and a synthetic CNN both wrong); the First Letters workflow does not
+prior did not help). Automated OCR is not solved on Herculaneum maps (tesseract 2/6; a 70.4%
+papyrus recognizer transfers at 1/6; template matcher and a synthetic CNN
+both wrong); the First Letters workflow does not
 require it.
+
+### 5.2 Letter recognizer on real papyri
+
+We trained a small CNN on the ICDAR2023 Greek-letters-on-papyri dataset
+(35,597 annotated letters on 152 images, 27 base classes, split by image). It
+reaches **70.4% top-1** on 6,679 held-out letters from 30 unseen papyri
+(ν 0.84, ο 0.78, τ 0.76, α 0.75, ι 0.76, κ 0.71 — the six letters known in
+PHerc1667). Applied directly to those six PHerc1667 2D letters the transfer is
+at chance (1/6; 1/6 with binarisation): papyrus photographs and the carbonized
+ink map are far apart, and six labels cannot adapt a 27-class model. Closing
+this gap, not finding a dataset, is the open problem.
 
 ## 6. Reproduction
 
