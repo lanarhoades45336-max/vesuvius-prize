@@ -94,6 +94,11 @@ chance rate. Style augmentation (binarise, thicken/thin, blur, rotate) does not
 improve the transfer (4/6). The two misses are the short, low-context letters
 (ι, κ), which is where the human reading step still matters.
 
+Closing the last two with six labels does not work, and we measured it: TTA over
+rotations/scales 3/6, template k-NN 2/6, their blend 4/6, four crop variants
+≤4/6, leave-one-out fine-tuning 0/6. Six letters cannot adapt a 27-class model;
+more labelled letters are the requirement.
+
 ## 6. Reproduction
 
 See `reproduce.sh`. Every number is produced by its commands.

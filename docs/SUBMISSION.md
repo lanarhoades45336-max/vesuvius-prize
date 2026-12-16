@@ -35,7 +35,9 @@ predictions and raw CT into a short, evidence-backed list of places to read.
    sheet. A small CNN trained on the ICDAR2023 Greek-letters-on-papyri dataset
    (35,597 letters, 152 images) reaches 69.8% top-1 on 6,679 held-out letters
    from 30 unseen papyri and reads 4/6 of the six PHerc1667 letters (Ν Τ Ο Α Ι Κ)
-   with no adaptation. Automated OCR on Herculaneum maps is not solved.
+   with no adaptation (TTA 3/6, template k-NN 2/6, leave-one-out fine-tuning 0/6).
+   Automated OCR on Herculaneum maps is not solved; more labelled letters are
+   the requirement.
 
 ## Validation
 

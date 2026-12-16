@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "held_out": "ν",
+      "pred": "α",
+      "conf": 0.352
+    },
+    {
+      "held_out": "τ",
+      "pred": "ι",
+      "conf": 0.532
+    },
+    {
+      "held_out": "ο",
+      "pred": "κ",
+      "conf": 0.866
+    },
+    {
+      "held_out": "α",
+      "pred": "ι",
+      "conf": 0.656
+    },
+    {
+      "held_out": "ι",
+      "pred": "ν",
+      "conf": 0.604
+    },
+    {
+      "held_out": "κ",
+      "pred": "ο",
+      "conf": 0.986
+    }
+  ],
+  "loo_accuracy": 0.0
+}
