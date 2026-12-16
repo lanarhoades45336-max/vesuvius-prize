@@ -71,7 +71,11 @@ pre{background:#161b22;padding:.8rem;border-radius:6px;overflow-x:auto}
 <h3>5.1 Reading sheet (First Letters)</h3>
 <p>Every ground-truth letter component is recovered by the 2D map at IoU 0.5 (<b>recall 1.00</b>) on the PHerc1667 region; the sheet (<a href="reading_sheet.png">reading_sheet.png</a>) shows them left to right for a human reader. The <b>unsupervised</b> candidate ranker recovers <b>5/6 in its top 15</b> (mean-probability ranking; a letter-shape prior did not help). Automated OCR is not solved (tesseract 2/6; template matcher and a synthetic CNN both wrong); the First Letters workflow does not require it.</p>
 <p><b>Letter recognizer on real papyri.</b> A small CNN trained on the ICDAR2023 Greek-letters-on-papyri dataset (35,597 annotated letters on 152 images, 27 base classes, split by image) reaches <b>69.8% top-1</b> on 6,679 held-out letters from 30 unseen papyri. Reading the six PHerc1667 letters (Ν Τ Ο Α Ι Κ) takes two domain corrections: stroke-width matching (one erosion, σ 0.5 blur, γ 1.4) and one ink-topology rule (a predicted omicron with no enclosed hole is kappa). With them the pipeline reads <b>6/6</b>; the same preprocessing costs only 1.3 points on the papyrus validation set (68.5% vs 69.8%), so it is not a Herculaneum-specific hack. Both corrections were selected on these six letters, so 6/6 is a demonstration, not an independent measurement; the held-out number without them is 4/6. The open requirement is more labelled letters.</p>
-<h2>6. Reproduction</h2>
+<h2 id="label-snapping">6. Label snapping (open problem: label quality)</h2>
+<p>The 2026 open-problems post names label quality as a bottleneck: 2D ink labels are projections, not voxel-exact. We measure the ambiguity and test a snapping step on PHerc1667 (109-slice volume, 2000×2000 px, 311,624 ink pixels).</p>
+<p>Surface estimate: axial argmax of the volume smoothed with σ=2, then a 9-px median filter. The raw argmax is noisy (|z − smoothed| median 3 slices, p90 36 of 109), which is the label noise a projection carries.</p>
+<p>A/B, same checkpoint, 120 Adam steps at 1e-5, same training pixels (left 600 px), six held-out 256-px tiles: projected labels mean AUC <b>0.561</b>, z-snapped labels (z within ±2 slices of the surface) <b>0.597</b>, delta <b>+0.036</b>, 4/6 tiles improve. Small, one seed, six tiles: a signal, not a settled result.</p>
+<h2>7. Reproduction</h2>
 <pre>python3 experiments/orientation.py --volume vol.npy --labels l2.npy \
   --bbox 0 900 900 109 1412 1412 --label-bbox 4900 5412 3400 3912 --out r900.json
 python3 experiments/orientation_ensemble.py ... --out ens900.json
@@ -83,6 +87,6 @@ python3 experiments/letter_candidates.py --prob prob.npy \
   --out-json letters.json --out-png letters.png</pre>
 <p>Every number in this paper is produced by these commands. Code and raw results: <a href="ink-3d.tar.gz">ink-3d.tar.gz</a>, <a href="https://github.com/lanarhoades45336-max/vesuvius-prize">GitHub</a>.</p>
 
-<h2>7. Limitations</h2>
+<h2>8. Limitations</h2>
 <p>Three regions, one scroll, one model. The 2D number is in-sample for PHerc1667 and must not be compared to held-out-scroll results. The learned fusion and the orientation selector need validation on more scrolls; the harness is released so that validation is one command.</p>
 </body></html>

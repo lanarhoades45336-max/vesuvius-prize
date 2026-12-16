@@ -41,6 +41,12 @@ predictions and raw CT into a short, evidence-backed list of places to read.
    were selected on the six letters: 6/6 is a demonstration, 4/6 is the
    held-out number. More labelled letters are the requirement.
 
+6. **Label snapping (open problem: label quality).** The 2026 open-problems post
+   names label quality as a bottleneck. Surface estimate from the CT (axial
+   argmax, sigma 2, 9-px median); A/B with the same checkpoint, steps and
+   pixels: projected labels mean AUC 0.561, z-snapped labels 0.597, delta +0.036
+   on six held-out tiles (4/6 improve). One seed, six tiles: a signal.
+
 ## Validation
 
 - 3 regions x 4 rotations, 109-slice depth, stride-4 grid, ground-truth labels.

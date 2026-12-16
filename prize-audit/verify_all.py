@@ -33,6 +33,7 @@ CHECKS = {
     "results/ph1667_letter_transfer.json": {"accuracy": 0.6666666666666666},
     "results/ph1667_letter_loo.json": {"loo_accuracy": 0.0},
     "results/ph1667_letter_read.json": {"ph1667_accuracy": 1.0},
+    "results/ph1667_label_snap_ab.json": {"delta": 0.0361},
 }
 
 

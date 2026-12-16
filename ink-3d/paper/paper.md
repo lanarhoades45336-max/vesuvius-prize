@@ -98,11 +98,26 @@ hack. Both corrections were selected on these six letters, so 6/6 is a
 demonstration, not an independent measurement; the held-out number without them
 is 4/6. The open requirement is more labelled letters.
 
-## 6. Reproduction
+## 6. Label snapping (open problem: label quality)
+
+The 2026 open-problems post names label quality as a bottleneck: 2D ink labels
+are projections, not voxel-exact. We measure the ambiguity and test a snapping
+step on PHerc1667 (109-slice volume, 2000x2000 px, 311,624 ink pixels).
+
+Surface estimate: axial argmax of the volume smoothed with sigma 2, then a
+9-px median filter. The raw argmax is noisy (|z - smoothed| median 3 slices,
+p90 36 of 109), which is the label noise a projection carries.
+
+A/B, same checkpoint, 120 Adam steps at 1e-5, same training pixels (left
+600 px), six held-out 256-px tiles: projected labels mean AUC 0.561, z-snapped
+labels (z within +-2 slices of the surface) 0.597, delta **+0.036**, 4/6 tiles
+improve. Small, one seed, six tiles: a signal, not a settled result.
+
+## 7. Reproduction
 
 See `reproduce.sh`. Every number is produced by its commands.
 
-## 7. Limitations
+## 8. Limitations
 
 Three regions, one scroll, one model. The 2D number is in-sample for PHerc1667.
 The learned fusion and the orientation selector need validation on more scrolls.

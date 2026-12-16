@@ -40,6 +40,9 @@ img { max-width: 100%; border: 1px solid #ddd; border-radius: 8px; margin: 8px 0
 <p>The 25.57M-parameter <code>stos</code> 3D U-Net runs on two CPU threads (0.78 s per 128³ window, no GPU, no <code>vc_reader</code>). On a 2000×2000 PHerc1667 held-out region it reaches <b>pixel AUC 0.629</b> / <b>tile AUC 0.728</b>. The published 2D prediction on the same region reaches <b>pixel AUC 0.939</b> / <b>tile AUC 0.919</b> (it is trained on this scroll, so that number is in-sample). The two predictions correlate only 0.20: the 3D model carries independent signal.</p>
 <img src="stos_vs_2d.png" alt="stos 3D probability, ground-truth ink, published 2D prediction">
 <p>Left: <code>stos</code> probability at the surface slice. Middle: ground truth (“Ν Τ Ο Α Ι Κ”). Right: published 2D prediction. Full numbers: <a href="files/ink-3d/ph1667_stos_cpu.json">results/ph1667_stos_cpu.json</a>. Source: <a href="ink-3d.tar.gz">ink-3d.tar.gz</a>.</p>
+<h2 id="label-snapping">Label snapping (2026 open problem: label quality)</h2>
+<p class="metric">3D ink AUC 0.561 → 0.597 (+0.036)</p>
+<p>The <a href="https://scrollprize.org/2026_open_problems">2026 open-problems post</a> names label quality as a bottleneck: 2D ink labels are projections, not voxel-exact. On PHerc1667 we estimate the sheet surface from the CT (axial argmax, σ 2, 9-px median) and train the same model, for the same 120 steps on the same pixels, with projected vs z-snapped labels. Six held-out 256-px tiles: mean AUC <b>0.561 → 0.597</b>, 4/6 tiles improve. One seed, six tiles: a signal, not a settled result. Details: <a href="paper.html#label-snapping">paper</a>.</p>
 <h2>Examples</h2>
 <p>PHerc0800 (4 published predictions, 9 tiles):</p>
 <img src="ph0800_contact_sheet.png" alt="PHerc0800 ranked tiles">
